@@ -176,7 +176,7 @@ export const SettingsSchema = z.object({
   language: z.enum(['en', 'fr', 'ar']).default('en'),
   bubblePosition: z.enum(['bottom-right', 'bottom-left']).default('bottom-right'),
   alwaysShowBubble: z.boolean().default(false),
-  shortcut: z.string().default('Alt+Shift+F'),
+  shortcut: z.string().default('Ctrl+Shift+Y'),
   ai: AISettingsSchema.default({}),
   siteRules: z.array(SiteRuleSchema).default([]),
   fieldRules: z.array(FieldRuleSchema).default([]),

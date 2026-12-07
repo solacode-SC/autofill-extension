@@ -53,10 +53,10 @@ export const manifestConfig = {
   commands: {
     'autofill-page': {
       suggested_key: {
-        default: 'Alt+Shift+F',
-        mac: 'Alt+Shift+F',
+        default: 'Ctrl+Shift+Y',
+        mac: 'Command+Shift+Y',
       },
-      description: 'AutoFill AI: Fill or toggle assistant on the current page',
+      description: 'AutoFill AI: Open or toggle floating assistant on the current page',
     },
   },
 };

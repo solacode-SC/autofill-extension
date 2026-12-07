@@ -49,12 +49,15 @@ let lastFocusedEl: FillableElement | null = null;
 let observer: MutationObserver | null = null;
 let scanDebounceTimer: number | null = null;
 
-// Direct Alt+Shift+F fallback listener so the shortcut works immediately on any page
-// even if Chrome did not auto-bind the extension command shortcut.
+// Direct shortcut fallback listener (Ctrl+Shift+Y / Cmd+Shift+Y, plus Alt+Shift+F)
 window.addEventListener(
   'keydown',
   (ev) => {
-    if (ev.altKey && ev.shiftKey && !ev.ctrlKey && !ev.metaKey && ev.code === 'KeyF') {
+    const isPrimary =
+      (ev.ctrlKey || ev.metaKey) && ev.shiftKey && !ev.altKey && ev.code === 'KeyY';
+    const isAltFallback =
+      ev.altKey && ev.shiftKey && !ev.ctrlKey && !ev.metaKey && ev.code === 'KeyF';
+    if (isPrimary || isAltFallback) {
       ev.preventDefault();
       void toggleBubbleUI();
     }

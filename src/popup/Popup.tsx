@@ -8,6 +8,7 @@ import {
   User,
   CheckCircle2,
   Loader2,
+  MessageSquare,
 } from 'lucide-react';
 import {
   ensureDefaultProfile,
@@ -102,6 +103,19 @@ export function Popup() {
         })) as PageStatusResponse | undefined;
         if (status?.ok) setPageStatus(status);
       }
+    } catch {
+      setPageError('reload');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleOpenBubble() {
+    if (!tabId) return;
+    setBusy(true);
+    try {
+      await chrome.tabs.sendMessage(tabId, { type: 'TOGGLE_BUBBLE' });
+      window.close();
     } catch {
       setPageError('reload');
     } finally {
@@ -238,6 +252,16 @@ export function Popup() {
                     {copy.popup.fillPage}
                   </button>
 
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={handleOpenBubble}
+                    className="neo-btn flex w-full items-center justify-center gap-2 bg-[#eef2ff] px-4 py-2 text-xs text-indigo-900 dark:bg-surface-muted dark:text-ink"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5" />
+                    Open Floating Bubble (Fill / Match / AI)
+                  </button>
+
                   <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-ink-muted">
                     <span
                       className="inline-block h-2 w-2 rounded-full border border-zinc-900"
@@ -308,7 +332,7 @@ export function Popup() {
 
       {/* Footer */}
       <div className="mt-3 flex items-center justify-between px-1 text-[11px] font-semibold text-ink-muted">
-        <span>{settings?.shortcut ?? 'Alt+Shift+F'}</span>
+        <span>{settings?.shortcut ?? 'Ctrl+Shift+Y'}</span>
         <button
           type="button"
           onClick={() => chrome.runtime.openOptionsPage()}
