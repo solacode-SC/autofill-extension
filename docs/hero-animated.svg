@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="100%" role="img" aria-label="AutoFill AI animated hero illustration">
+  <defs>
+    <style>
+      .paper { fill: #f7f6f2; }
+      .card { fill: #ffffff; stroke: #18181b; stroke-width: 2.5; }
+      .ink { stroke: #18181b; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .ink-thin { stroke: #18181b; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .muted { fill: #71717a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
+      .title { fill: #18181b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-weight: 900; letter-spacing: 1.2px; }
+      .mono { fill: #18181b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
+
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+      @keyframes floatAlt {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(5px); }
+      }
+      @keyframes fillBar1 {
+        0%, 10% { width: 0px; opacity: 0.2; }
+        25%, 85% { width: 118px; opacity: 1; }
+        95%, 100% { width: 0px; opacity: 0.2; }
+      }
+      @keyframes fillBar2 {
+        0%, 24% { width: 0px; opacity: 0.2; }
+        40%, 85% { width: 148px; opacity: 1; }
+        95%, 100% { width: 0px; opacity: 0.2; }
+      }
+      @keyframes fillBar3 {
+        0%, 38% { width: 0px; opacity: 0.2; }
+        54%, 85% { width: 102px; opacity: 1; }
+        95%, 100% { width: 0px; opacity: 0.2; }
+      }
+      @keyframes popCheck {
+        0%, 52% { transform: scale(0.4); opacity: 0; }
+        62%, 85% { transform: scale(1); opacity: 1; }
+        95%, 100% { transform: scale(0.4); opacity: 0; }
+      }
+      @keyframes sparklePulse {
+        0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+        50% { transform: scale(1.15) rotate(12deg); opacity: 1; }
+      }
+      @keyframes badgeHop {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+
+      .bg-buddy-1 { animation: floatSlow 4.2s ease-in-out infinite; }
+      .bg-buddy-2 { animation: floatAlt 4.8s ease-in-out infinite; }
+      .bg-buddy-3 { animation: floatSlow 5.4s ease-in-out infinite; }
+      .bar-1 { animation: fillBar1 5.5s ease-in-out infinite; }
+      .bar-2 { animation: fillBar2 5.5s ease-in-out infinite; }
+      .bar-3 { animation: fillBar3 5.5s ease-in-out infinite; }
+      .check-pop { transform-origin: 495px 150px; animation: popCheck 5.5s ease-in-out infinite; }
+      .spark { transform-origin: 516px 86px; animation: sparklePulse 2.8s ease-in-out infinite; }
+      .badge-1 { animation: badgeHop 3.2s ease-in-out 0s infinite; }
+      .badge-2 { animation: badgeHop 3.2s ease-in-out 0.35s infinite; }
+      .badge-3 { animation: badgeHop 3.2s ease-in-out 0.7s infinite; }
+      .badge-4 { animation: badgeHop 3.2s ease-in-out 1.05s infinite; }
+    </style>
+  </defs>
+
+  <!-- Outer Rounded Comic/Editorial Paper Frame -->
+  <rect x="8" y="8" width="844" height="424" rx="22" class="paper" stroke="#18181b" stroke-width="2.5" />
+
+  <!-- Subtle background sketch doodles (left & right, referencing editorial crowd/world) -->
+  <!-- Left giant subtle shoe/desk sketch outline -->
+  <g opacity="0.22">
+    <path d="M90 12 L90 78 Q90 112 135 112 L235 112 Q252 112 252 94 Q252 78 228 74 L182 60 L182 12" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
+    <path d="M90 95 L248 95" class="ink-thin" />
+    <ellipse cx="135" cy="126" rx="78" ry="12" fill="#18181b" opacity="0.16" />
+  </g>
+
+  <!-- Floating monochrome little form-buddy characters in the background -->
+  <g class="bg-buddy-1" opacity="0.55">
+    <circle cx="118" cy="245" r="13" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+    <path d="M108 260 Q118 256 128 260 L130 286 L106 286 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+    <circle cx="114" cy="244" r="1.6" fill="#18181b" />
+    <circle cx="122" cy="244" r="1.6" fill="#18181b" />
+    <ellipse cx="118" cy="292" rx="14" ry="3.5" fill="#18181b" opacity="0.15" />
+  </g>
+
+  <g class="bg-buddy-2" opacity="0.65">
+    <circle cx="712" cy="182" r="12" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+    <rect x="702" y="196" width="20" height="24" rx="5" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+    <line x1="706" y1="204" x2="718" y2="204" class="ink-thin" />
+    <line x1="706" y1="210" x2="715" y2="210" class="ink-thin" />
+    <ellipse cx="712" cy="226" rx="13" ry="3" fill="#18181b" opacity="0.15" />
+  </g>
+
+  <g class="bg-buddy-3" opacity="0.75">
+    <circle cx="764" cy="316" r="14" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+    <path d="M753 332 L775 332 L779 362 L749 362 Z" fill="#18181b" />
+    <circle cx="760" cy="315" r="1.8" fill="#18181b" />
+    <circle cx="768" cy="315" r="1.8" fill="#18181b" />
+    <ellipse cx="764" cy="370" rx="16" ry="4" fill="#18181b" opacity="0.18" />
+  </g>
+
+  <g class="bg-buddy-2" opacity="0.5">
+    <rect x="148" y="330" width="64" height="36" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="1.6" />
+    <line x1="158" y1="344" x2="198" y2="344" class="ink-thin" />
+    <line x1="158" y1="354" x2="184" y2="354" class="ink-thin" />
+  </g>
+
+  <g class="bg-buddy-1" opacity="0.5">
+    <circle cx="660" cy="296" r="8" fill="#ffffff" stroke="#18181b" stroke-width="1.6" />
+    <circle cx="660" cy="296" r="2" fill="#18181b" />
+  </g>
+
+  <!-- Center Modal Card Shadow -->
+  <rect x="256" y="42" width="356" height="364" rx="18" fill="#18181b" opacity="0.12" />
+  <!-- Center Editorial Modal Card (Exact reference silhouette!) -->
+  <rect x="250" y="36" width="360" height="364" rx="18" class="card" />
+
+  <!-- Inner Illustration Box inside Card -->
+  <rect x="266" y="52" width="328" height="156" rx="10" fill="#faf9f5" stroke="#18181b" stroke-width="2" />
+
+  <!-- Animated Sketch Scene Inside the Illustration Box -->
+  <!-- Left mini CV paper -->
+  <g class="bg-buddy-1">
+    <rect x="284" y="76" width="76" height="98" rx="7" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+    <circle cx="304" cy="96" r="9" fill="#eef2ff" stroke="#18181b" stroke-width="1.6" />
+    <line x1="319" y1="92" x2="348" y2="92" class="ink-thin" />
+    <line x1="319" y1="99" x2="342" y2="99" class="ink-thin" />
+    <line x1="295" y1="118" x2="348" y2="118" class="ink-thin" />
+    <line x1="295" y1="128" x2="342" y2="128" class="ink-thin" />
+    <line x1="295" y1="138" x2="335" y2="138" class="ink-thin" />
+    <rect x="295" y="150" width="44" height="12" rx="6" fill="#6366f1" />
+    <text x="317" y="159" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="800">CV PDF</text>
+  </g>
+
+  <!-- Curved dashed transfer arrow -->
+  <path d="M366 124 Q388 106 408 124" stroke="#18181b" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+  <path d="M403 118 L410 124 L402 128" class="ink" />
+
+  <!-- Right mini Web Form auto-filling in real time -->
+  <rect x="416" y="68" width="162" height="122" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+  <line x1="416" y1="86" x2="578" y2="86" class="ink-thin" />
+  <circle cx="428" cy="77" r="3" fill="#18181b" />
+  <circle cx="438" cy="77" r="3" fill="#a1a1aa" />
+  <circle cx="448" cy="77" r="3" fill="#d4d4d8" />
+
+  <!-- Field 1 -->
+  <rect x="426" y="96" width="142" height="18" rx="5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.4" />
+  <rect x="431" y="101" height="8" rx="4" fill="#6366f1" class="bar-1" />
+
+  <!-- Field 2 -->
+  <rect x="426" y="121" width="142" height="18" rx="5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.4" />
+  <rect x="431" y="126" height="8" rx="4" fill="#18181b" class="bar-2" />
+
+  <!-- Field 3 -->
+  <rect x="426" y="146" width="142" height="18" rx="5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.4" />
+  <rect x="431" y="151" height="8" rx="4" fill="#10b981" class="bar-3" />
+
+  <!-- Pop-in Check Badge -->
+  <g class="check-pop">
+    <circle cx="566" cy="174" r="12" fill="#10b981" stroke="#18181b" stroke-width="2" />
+    <path d="M561 174 L564.5 177.5 L571.5 170.5" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Animated Sparkle -->
+  <g class="spark">
+    <path d="M516 74 L519 83 L528 86 L519 89 L516 98 L513 89 L504 86 L513 83 Z" fill="#6366f1" stroke="#18181b" stroke-width="1.5" />
+  </g>
+
+  <!-- 4 Overlapping Circular Step Badges on the Bottom Edge of Illustration Box (Signature Reference Touch!) -->
+  <g class="badge-1">
+    <circle cx="378" cy="208" r="18" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
+    <text x="378" y="213" text-anchor="middle" class="mono">CV</text>
+    <circle cx="391" cy="195" r="7" fill="#18181b" />
+    <text x="391" y="198" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="800">1</text>
+  </g>
+  <g class="badge-2">
+    <circle cx="414" cy="208" r="18" fill="#eef2ff" stroke="#18181b" stroke-width="2.2" />
+    <text x="414" y="213" text-anchor="middle" class="mono">AI</text>
+    <circle cx="427" cy="195" r="7" fill="#6366f1" />
+    <text x="427" y="198" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="800">2</text>
+  </g>
+  <g class="badge-3">
+    <circle cx="450" cy="208" r="18" fill="#dcfce7" stroke="#18181b" stroke-width="2.2" />
+    <text x="450" y="213" text-anchor="middle" class="mono">EN</text>
+    <circle cx="463" cy="195" r="7" fill="#18181b" />
+    <text x="463" y="198" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="800">3</text>
+  </g>
+  <g class="badge-4">
+    <circle cx="486" cy="208" r="18" fill="#fef3c7" stroke="#18181b" stroke-width="2.2" />
+    <text x="486" y="213" text-anchor="middle" class="mono">MV3</text>
+    <circle cx="499" cy="195" r="7" fill="#18181b" />
+    <text x="499" y="198" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="800">4</text>
+  </g>
+
+  <!-- Step Counter + Bold Editorial Heading -->
+  <text x="430" y="246" text-anchor="middle" class="muted" font-size="10" font-weight="700" letter-spacing="1.5">AUTOFILL AI · CHROME MV3</text>
+  <text x="430" y="272" text-anchor="middle" class="title" font-size="20">AUTOFILL THEM ALL</text>
+
+  <!-- Crisp Editorial Subtitle -->
+  <text x="430" y="294" text-anchor="middle" class="muted" font-size="11.5">Drop your CV once, connect any AI key, and watch job</text>
+  <text x="430" y="310" text-anchor="middle" class="muted" font-size="11.5">forms fill themselves across EN, FR, and AR — local-first,</text>
+  <text x="430" y="326" text-anchor="middle" class="muted" font-size="11.5">undoable, and safe from passwords &amp; honeypots.</text>
+
+  <!-- Two Signature Pill Buttons (Outlined + Solid Ink Black with Offset Shadow) -->
+  <rect x="339" y="348" width="76" height="32" rx="16" fill="#18181b" />
+  <rect x="336" y="345" width="76" height="32" rx="16" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
+  <text x="374" y="365" text-anchor="middle" class="title" font-size="11">DOCS</text>
+
+  <rect x="427" y="348" width="102" height="32" rx="16" fill="#6366f1" />
+  <rect x="424" y="345" width="102" height="32" rx="16" fill="#18181b" stroke="#18181b" stroke-width="2.2" />
+  <text x="475" y="365" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11" font-weight="900" letter-spacing="1">GET STARTED</text>
+</svg>
