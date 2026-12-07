@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="100%" role="img" aria-label="AutoFill AI 4 animated studio feature cards">
+  <defs>
+    <style>
+      .bg { fill: #f7f6f2; stroke: #18181b; stroke-width: 2.4; }
+      .card { fill: #ffffff; stroke: #18181b; stroke-width: 2.3; }
+      .shadow { fill: #18181b; }
+      .h { fill: #18181b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-size: 14px; font-weight: 900; letter-spacing: 0.4px; }
+      .p { fill: #52525b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-size: 11px; }
+      .tag { fill: #18181b; font-family: ui-monospace, monospace; font-size: 9.5px; font-weight: 800; }
+
+      @keyframes scanSweep {
+        0%, 100% { transform: translateY(0px); opacity: 0.9; }
+        50% { transform: translateY(44px); opacity: 1; }
+      }
+      @keyframes langPulse1 {
+        0%, 30%, 100% { fill: #eef2ff; }
+        35%, 95% { fill: #ffffff; }
+      }
+      @keyframes langPulse2 {
+        0%, 32%, 66%, 100% { fill: #ffffff; }
+        36%, 62% { fill: #dcfce7; }
+      }
+      @keyframes langPulse3 {
+        0%, 64%, 100% { fill: #ffffff; }
+        68%, 95% { fill: #fef3c7; }
+      }
+      @keyframes bubblePulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.09); }
+      }
+      @keyframes typeDot {
+        0%, 100% { opacity: 0.25; transform: translateY(0px); }
+        50% { opacity: 1; transform: translateY(-2.5px); }
+      }
+      @keyframes shieldOrbit {
+        to { stroke-dashoffset: -32; }
+      }
+      @keyframes blockBounce {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(4px); }
+      }
+
+      .scanner { animation: scanSweep 3s ease-in-out infinite; }
+      .lp1 { animation: langPulse1 4.5s ease-in-out infinite; }
+      .lp2 { animation: langPulse2 4.5s ease-in-out infinite; }
+      .lp3 { animation: langPulse3 4.5s ease-in-out infinite; }
+      .bub { transform-origin: 368px 286px; animation: bubblePulse 2.6s ease-in-out infinite; }
+      .td1 { animation: typeDot 1.4s ease-in-out 0s infinite; }
+      .td2 { animation: typeDot 1.4s ease-in-out 0.2s infinite; }
+      .td3 { animation: typeDot 1.4s ease-in-out 0.4s infinite; }
+      .orbit { stroke: #10b981; stroke-width: 2; stroke-dasharray: 5 5; fill: none; animation: shieldOrbit 2s linear infinite; }
+      .bounce { animation: blockBounce 2.8s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Outer Editorial Container -->
+  <rect x="6" y="6" width="888" height="358" rx="22" class="bg" />
+
+  <!-- CARD 1: MULTILINGUAL ENGINE (Top Left) -->
+  <g>
+    <rect x="28" y="28" width="410" height="150" rx="16" class="shadow" />
+    <rect x="24" y="24" width="410" height="150" rx="16" class="card" />
+    <!-- Mini Animation Stage -->
+    <rect x="38" y="38" width="132" height="122" rx="11" fill="#faf9f5" stroke="#18181b" stroke-width="1.8" />
+    <rect x="50" y="52" width="108" height="22" rx="7" stroke="#18181b" stroke-width="1.6" class="lp1" />
+    <text x="104" y="67" text-anchor="middle" class="tag">EN · First Name</text>
+    <rect x="50" y="82" width="108" height="22" rx="7" stroke="#18181b" stroke-width="1.6" class="lp2" />
+    <text x="104" y="97" text-anchor="middle" class="tag">FR · Prénom</text>
+    <rect x="50" y="112" width="108" height="22" rx="7" stroke="#18181b" stroke-width="1.6" class="lp3" />
+    <text x="104" y="127" text-anchor="middle" class="tag">AR · الاسم الأول</text>
+    <line x1="46" y1="62" x2="162" y2="62" stroke="#6366f1" stroke-width="2" class="scanner" />
+    <!-- Copy -->
+    <rect x="184" y="42" width="76" height="18" rx="9" fill="#eef2ff" stroke="#18181b" stroke-width="1.4" />
+    <text x="222" y="54" text-anchor="middle" class="tag">EN · FR · AR</text>
+    <text x="184" y="80" class="h">MULTILINGUAL ENGINE</text>
+    <text x="184" y="100" class="p">Scores autocomplete, labels, Shadow</text>
+    <text x="184" y="116" class="p">DOM &amp; same-origin iframes. Handles</text>
+    <text x="184" y="132" class="p">React/Vue/Angular, split dates &amp; phones.</text>
+    <text x="184" y="152" class="tag" fill="#4f46e5">✓ Native setters + Undo fill</text>
+  </g>
+
+  <!-- CARD 2: CV + HYPERLINK PARSER (Top Right) -->
+  <g>
+    <rect x="466" y="28" width="410" height="150" rx="16" class="shadow" />
+    <rect x="462" y="24" width="410" height="150" rx="16" class="card" />
+    <!-- Mini Animation Stage -->
+    <rect x="476" y="38" width="132" height="122" rx="11" fill="#faf9f5" stroke="#18181b" stroke-width="1.8" />
+    <rect x="494" y="49" width="64" height="82" rx="7" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+    <line x1="504" y1="65" x2="546" y2="65" stroke="#18181b" stroke-width="1.6" />
+    <line x1="504" y1="77" x2="540" y2="77" stroke="#18181b" stroke-width="1.6" />
+    <line x1="504" y1="89" x2="548" y2="89" stroke="#18181b" stroke-width="1.6" />
+    <line x1="488" y1="58" x2="564" y2="58" stroke="#10b981" stroke-width="2.2" class="scanner" />
+    <!-- Extracted Link Nodes -->
+    <circle cx="582" cy="66" r="12" fill="#eef2ff" stroke="#18181b" stroke-width="1.6" />
+    <text x="582" y="70" text-anchor="middle" class="tag">in</text>
+    <circle cx="582" cy="96" r="12" fill="#dcfce7" stroke="#18181b" stroke-width="1.6" />
+    <text x="582" y="100" text-anchor="middle" class="tag">gh</text>
+    <circle cx="582" cy="126" r="12" fill="#fef3c7" stroke="#18181b" stroke-width="1.6" />
+    <text x="582" y="130" text-anchor="middle" class="tag">@</text>
+    <!-- Copy -->
+    <rect x="622" y="42" width="90" height="18" rx="9" fill="#dcfce7" stroke="#18181b" stroke-width="1.4" />
+    <text x="667" y="54" text-anchor="middle" class="tag">PDF · DOCX · TXT</text>
+    <text x="622" y="80" class="h">CV + LINK EXTRACTOR</text>
+    <text x="622" y="100" class="p">Extracts text AND clickable hyperlinks</text>
+    <text x="622" y="116" class="p">(LinkedIn, GitHub, Portfolio, mailto:).</text>
+    <text x="622" y="132" class="p">Zod-validated editable review screen.</text>
+    <text x="622" y="152" class="tag" fill="#059669">✓ Any AI key auto-detected</text>
+  </g>
+
+  <!-- CARD 3: SHADOW DOM BUBBLE (Bottom Left) -->
+  <g>
+    <rect x="28" y="200" width="410" height="150" rx="16" class="shadow" />
+    <rect x="24" y="196" width="410" height="150" rx="16" class="card" />
+    <!-- Mini Animation Stage -->
+    <rect x="38" y="210" width="132" height="122" rx="11" fill="#faf9f5" stroke="#18181b" stroke-width="1.8" />
+    <rect x="48" y="220" width="92" height="66" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+    <rect x="54" y="227" width="24" height="11" rx="5" fill="#eef2ff" stroke="#18181b" stroke-width="1.2" />
+    <rect x="82" y="227" width="24" height="11" rx="5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.2" />
+    <rect x="110" y="227" width="24" height="11" rx="5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.2" />
+    <!-- Typing Wave -->
+    <circle cx="64" cy="258" r="3" fill="#6366f1" class="td1" />
+    <circle cx="76" cy="258" r="3" fill="#6366f1" class="td2" />
+    <circle cx="88" cy="258" r="3" fill="#6366f1" class="td3" />
+    <!-- Floating Action Bubble -->
+    <g class="bub">
+      <rect x="128" y="290" width="30" height="30" rx="9" fill="#6366f1" stroke="#18181b" stroke-width="2" />
+      <text x="143" y="310" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">✦</text>
+      <circle cx="156" cy="291" r="8" fill="#fef08a" stroke="#18181b" stroke-width="1.5" />
+      <text x="156" y="294.5" text-anchor="middle" class="tag">8</text>
+    </g>
+    <!-- Copy -->
+    <rect x="184" y="214" width="94" height="18" rx="9" fill="#fef3c7" stroke="#18181b" stroke-width="1.4" />
+    <text x="231" y="226" text-anchor="middle" class="tag">FILL · WRITE · CHAT</text>
+    <text x="184" y="252" class="h">SHADOW DOM BUBBLE</text>
+    <text x="184" y="272" class="p">CSS-isolated floating widget with Ask,</text>
+    <text x="184" y="288" class="p">Auto &amp; Manual modes, AI cover letters,</text>
+    <text x="184" y="304" class="p">and 1-click insert into focused field.</text>
+    <text x="184" y="324" class="tag" fill="#4f46e5">✓ Draggable · Dark Mode · RTL</text>
+  </g>
+
+  <!-- CARD 4: ZERO-TRUST SECURITY (Bottom Right) -->
+  <g>
+    <rect x="466" y="200" width="410" height="150" rx="16" class="shadow" />
+    <rect x="462" y="196" width="410" height="150" rx="16" class="card" />
+    <!-- Mini Animation Stage -->
+    <rect x="476" y="210" width="132" height="122" rx="11" fill="#faf9f5" stroke="#18181b" stroke-width="1.8" />
+    <circle cx="526" cy="271" r="30" class="orbit" />
+    <path d="M526 248 L544 256 V272 C544 284 536 292 526 296 C516 292 508 284 508 272 V256 Z" fill="#18181b" />
+    <path d="M519 272 L524 277 L534 266" stroke="#10b981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Blocked Tags -->
+    <g class="bounce">
+      <rect x="556" y="232" width="44" height="16" rx="6" fill="#ffe4e6" stroke="#18181b" stroke-width="1.3" />
+      <text x="578" y="243" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8" font-weight="800">✕ PWD</text>
+      <rect x="556" y="256" width="44" height="16" rx="6" fill="#ffe4e6" stroke="#18181b" stroke-width="1.3" />
+      <text x="578" y="267" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8" font-weight="800">✕ CVV</text>
+      <rect x="556" y="280" width="44" height="16" rx="6" fill="#ffe4e6" stroke="#18181b" stroke-width="1.3" />
+      <text x="578" y="291" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8" font-weight="800">✕ IBAN</text>
+    </g>
+    <!-- Copy -->
+    <rect x="622" y="214" width="96" height="18" rx="9" fill="#ffe4e6" stroke="#18181b" stroke-width="1.4" />
+    <text x="670" y="226" text-anchor="middle" class="tag">LOCAL-FIRST MV3</text>
+    <text x="622" y="252" class="h">ZERO-TRUST SAFETY</text>
+    <text x="622" y="272" class="p">API key stays strictly in local storage.</text>
+    <text x="622" y="288" class="p">Skips passwords, cards, SSN, honeypots,</text>
+    <text x="622" y="304" class="p">consent boxes &amp; warns on cross-origin.</text>
+    <text x="622" y="324" class="tag" fill="#be123c">✓ PBKDF2 + AES-GCM backups</text>
+  </g>
+</svg>

@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="docs/hero-animated.svg" alt="AutoFill AI Animated Hero" width="100%" />
+<img src="docs/hero-animated.svg" alt="AutoFill AI Animated Studio Hero" width="100%" />
 
 <br />
 
 <p>
-  <a href="#-how-it-works">How It Works</a> &nbsp;·&nbsp;
-  <a href="#-any-ai-key-auto-detected">Any AI Key</a> &nbsp;·&nbsp;
+  <a href="#-feature-showcase">Features</a> &nbsp;·&nbsp;
+  <a href="#-how-it-works">Pipeline</a> &nbsp;·&nbsp;
+  <a href="#-any-ai-key-auto-detected">AI Providers</a> &nbsp;·&nbsp;
   <a href="#-quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <a href="#-security--privacy">Privacy</a> &nbsp;·&nbsp;
   <a href="#-publish-to-chrome-web-store--seo">Publish &amp; SEO</a> &nbsp;·&nbsp;
   <a href="#-qa-checklist">QA Checklist</a>
 </p>
@@ -19,9 +19,17 @@
   <img src="https://img.shields.io/badge/React-18-18181b?style=flat-square&logo=react&logoColor=white" alt="React 18" />
   <img src="https://img.shields.io/badge/Languages-EN%20%7C%20FR%20%7C%20AR-6366f1?style=flat-square" alt="EN FR AR" />
   <img src="https://img.shields.io/badge/Tests-28%20Passing-10b981?style=flat-square" alt="28 Tests Passing" />
-  <img src="https://img.shields.io/badge/Storage-Local--First-18181b?style=flat-square" alt="Local First" />
+  <img src="https://img.shields.io/badge/Privacy-Local--First-18181b?style=flat-square" alt="Local First" />
 </p>
 
+</div>
+
+---
+
+## ✨ Feature Showcase
+
+<div align="center">
+  <img src="docs/feature-cards-animated.svg" alt="AutoFill AI Animated Feature Cards" width="100%" />
 </div>
 
 ---
@@ -31,51 +39,6 @@
 <div align="center">
   <img src="docs/workflow-animated.svg" alt="AutoFill AI 4-Step Animated Pipeline" width="100%" />
 </div>
-
-<br />
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>⚡ Multilingual Form Engine</h3>
-      <ul>
-        <li>Detects <code>input</code>, <code>textarea</code>, <code>select</code>, <code>radio</code>, <code>checkbox</code>, <code>contenteditable</code>, open <strong>Shadow DOM</strong>, and <strong>same-origin iframes</strong>.</li>
-        <li>Built-in <strong>English, French, and Arabic</strong> dictionaries with accent &amp; Arabic diacritic normalization.</li>
-        <li>Handles split dates (<code>day</code>/<code>month</code>/<code>year</code>), split phones (country code + local), and React/Vue/Angular controlled inputs via native prototype setters.</li>
-        <li>Debounced <code>MutationObserver</code> catches dynamically added SPA &amp; multi-step forms automatically.</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>📄 CV Import + Embedded Links</h3>
-      <ul>
-        <li>Upload <strong>PDF, DOCX, or TXT</strong> resumes in <em>Settings → Profiles</em>.</li>
-        <li>Extracts both text and <strong>clickable hyperlink annotations</strong> (LinkedIn, GitHub, Portfolio, project URLs, and <code>mailto:</code>) from PDFs and DOCX relationships.</li>
-        <li>Validates strictly with <strong>Zod</strong> and opens a full <strong>Review &amp; Edit</strong> screen before saving.</li>
-        <li>Supports <strong>multiple profiles</strong> with 1-click switching from the popup.</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🫧 Shadow DOM Floating Bubble</h3>
-      <ul>
-        <li>100% isolated from site CSS; draggable with remembered coordinates.</li>
-        <li><strong>Ask</strong> (gentle prompt), <strong>Auto</strong> (fill + Undo toast), and <strong>Manual</strong> (<code>Alt+Shift+F</code>) modes.</li>
-        <li><strong>Fill</strong> tab (per-field confidence &amp; toggle + AI fallback approval), <strong>Write</strong> tab (cover letters with tone/language + insert into focused field), and <strong>Chat</strong> tab.</li>
-        <li>Full <strong>Dark Mode</strong>, <strong>RTL for Arabic</strong>, and <code>prefers-reduced-motion</code> support.</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🛡️ Zero-Trust Safety Rules</h3>
-      <ul>
-        <li><strong>Never fills</strong> passwords, credit cards, CVV, IBAN, SSN, hidden fields, or honeypots.</li>
-        <li><strong>Never auto-ticks</strong> Terms / Privacy / Consent checkboxes unless explicitly permitted by a custom rule.</li>
-        <li>Warns immediately if a form's <code>action</code> posts to a different domain.</li>
-        <li><strong>1-click Undo fill</strong> restores every modified field to its previous value.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
 
 ---
 
