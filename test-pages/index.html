@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoFill AI — Local Test Pages</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; color: #0f172a; background: #f8fafc; }
+      h1 { font-size: 1.6rem; }
+      ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+      a { display: block; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0; text-decoration: none; color: #0f172a; font-weight: 600; }
+      a:hover { border-color: #5b46e8; }
+      small { display: block; font-weight: 400; color: #64748b; margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>AutoFill AI — Manual QA Test Suite</h1>
+    <p>Load the built <code>dist/</code> extension in Chrome and test each scenario below:</p>
+    <ul>
+      <li><a href="/plain-form.html">1. Plain HTML Job Application Form<small>Standard inputs, links, summary, and open-ended textarea for AI fallback.</small></a></li>
+      <li><a href="/react-controlled.html">2. Controlled Framework Form (React-style)<small>Verifies native value setter and input/change event propagation.</small></a></li>
+      <li><a href="/multistep-dynamic.html">3. Dynamic Multi-Step Form (SPA)<small>Injects Step 2 & Step 3 DOM dynamically to test MutationObserver.</small></a></li>
+      <li><a href="/iframe-host.html">4. Same-Origin Iframe Form<small>Form embedded inside a same-origin iframe.</small></a></li>
+      <li><a href="/selects-radios.html">5. Selects, Radios, Split Date, Split Phone & Consent Checkbox<small>Verifies option matching, radio selection, and never auto-ticking consent.</small></a></li>
+      <li><a href="/arabic-rtl.html">6. Arabic RTL Form (العربية)<small>Tests Arabic label normalization, diacritics, and RTL bubble rendering.</small></a></li>
+      <li><a href="/security-honeypot.html">7. Security, Honeypots & Cross-Origin Action<small>Password, CVV, IBAN, SSN, hidden honeypots, and cross-origin form warning.</small></a></li>
+    </ul>
+  </body>
+</html>

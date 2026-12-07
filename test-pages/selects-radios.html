@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Selects, Radios, Split Date & Phone</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 680px; margin: 32px auto; padding: 0 20px; }
+      .row { display: flex; gap: 10px; margin-bottom: 14px; }
+      input, select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
+      fieldset { border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px; }
+    </style>
+  </head>
+  <body>
+    <h1>Selects, Radios, Split Date, Split Phone & Consent</h1>
+    <form>
+      <label>Phone (split):</label>
+      <div class="row">
+        <input style="width:90px" autocomplete="tel-country-code" placeholder="+33" />
+        <input style="flex:1" autocomplete="tel-national" placeholder="Phone number" />
+      </div>
+
+      <label>Date of Birth (split):</label>
+      <div class="row">
+        <input style="width:70px" autocomplete="bday-day" placeholder="DD" />
+        <select autocomplete="bday-month">
+          <option value="">Month</option>
+          <option value="01">January</option>
+          <option value="07">July</option>
+          <option value="12">December</option>
+        </select>
+        <input style="width:90px" autocomplete="bday-year" placeholder="YYYY" />
+      </div>
+
+      <div class="row">
+        <select name="country" aria-label="Country">
+          <option value="">Country...</option>
+          <option value="US">United States</option>
+          <option value="FR">France</option>
+          <option value="MA">Morocco</option>
+        </select>
+        <select name="degree" aria-label="Degree">
+          <option value="">Degree...</option>
+          <option value="bsc">Bachelor's</option>
+          <option value="msc">Master's</option>
+          <option value="phd">PhD</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Gender</legend>
+        <label><input type="radio" name="gender" value="male" /> Male</label>
+        <label><input type="radio" name="gender" value="female" /> Female</label>
+        <label><input type="radio" name="gender" value="other" /> Other</label>
+      </fieldset>
+
+      <label>
+        <input type="checkbox" name="terms" />
+        I agree to the Terms of Service and Privacy Policy (must NEVER be auto-checked)
+      </label>
+    </form>
+  </body>
+</html>

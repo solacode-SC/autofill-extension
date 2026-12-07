@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Controlled Framework Form</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 20px; }
+      input { width: 100%; padding: 9px; margin: 6px 0 14px; border: 1px solid #cbd5e1; border-radius: 8px; }
+      pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 12px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>Controlled State Form (React/Vue Event Verification)</h1>
+    <form id="controlled-form">
+      <label for="c_first">First Name</label>
+      <input id="c_first" name="firstName" />
+
+      <label for="c_last">Last Name</label>
+      <input id="c_last" name="lastName" />
+
+      <label for="c_email">Email</label>
+      <input id="c_email" name="email" type="email" />
+
+      <label for="c_city">City</label>
+      <input id="c_city" name="city" />
+    </form>
+    <h3>Live Controlled State (updated only on input/change events):</h3>
+    <pre id="state-view">{}</pre>
+    <script>
+      const state = { firstName: '', lastName: '', email: '', city: '' };
+      const view = document.getElementById('state-view');
+      function render() { view.textContent = JSON.stringify(state, null, 2); }
+      render();
+      document.querySelectorAll('#controlled-form input').forEach((inp) => {
+        inp.addEventListener('input', (e) => {
+          state[e.target.name] = e.target.value;
+          render();
+        });
+      });
+    </script>
+  </body>
+</html>

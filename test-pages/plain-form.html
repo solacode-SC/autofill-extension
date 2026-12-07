@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Plain HTML Application Form</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 680px; margin: 32px auto; padding: 0 20px; }
+      .grid { display: grid; gap: 14px; }
+      label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+      input, textarea { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Senior Frontend Engineer — Acme Cloud</h1>
+      <p>We are looking for a Senior Frontend Engineer experienced in TypeScript, React, design systems, and web accessibility to join our Paris or remote team.</p>
+      <form class="grid" onsubmit="event.preventDefault(); alert('Submitted!');">
+        <div><label for="firstName">First Name</label><input id="firstName" name="first_name" autocomplete="given-name" /></div>
+        <div><label for="lastName">Last Name</label><input id="lastName" name="last_name" autocomplete="family-name" /></div>
+        <div><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+        <div><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+        <div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" /></div>
+        <div><label for="linkedin">LinkedIn URL</label><input id="linkedin" name="linkedin" type="url" /></div>
+        <div><label for="github">GitHub Profile</label><input id="github" name="github" type="url" /></div>
+        <div><label for="company">Current Company</label><input id="company" name="organization" /></div>
+        <div><label for="why">Why do you want to join Acme Cloud?</label><textarea id="why" name="motivation" rows="4" placeholder="Tell us about your motivation..."></textarea></div>
+        <button type="submit">Submit Application</button>
+      </form>
+    </main>
+  </body>
+</html>

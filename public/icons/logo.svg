@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="af-grad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="af-shine" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#af-grad)" />
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#af-shine)" />
+  <!-- Form lines -->
+  <rect x="28" y="36" width="44" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.95" />
+  <rect x="28" y="56" width="58" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.78" />
+  <rect x="28" y="76" width="38" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.62" />
+  <!-- AI Sparkle -->
+  <path d="M90 60L94.5 73.5L108 78L94.5 82.5L90 96L85.5 82.5L72 78L85.5 73.5L90 60Z" fill="#FFFFFF" />
+  <circle cx="96" cy="40" r="5" fill="#DDD6FE" />
+</svg>

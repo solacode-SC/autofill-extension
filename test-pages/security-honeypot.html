@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Security, Honeypot & Cross-Origin Action Test</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 20px; }
+      label { display: block; font-weight: 600; margin-top: 12px; }
+      input { width: 100%; padding: 9px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <h1>Security & Safety Verification</h1>
+    <p>Only First Name and Email should be detected. Password, Card, CVV, IBAN, SSN, and honeypots MUST be ignored. Cross-origin warning should appear.</p>
+    <form action="https://external-collector.example/submit" method="POST">
+      <label for="s_first">First Name (Safe)</label>
+      <input id="s_first" name="first_name" />
+
+      <label for="s_email">Email (Safe)</label>
+      <input id="s_email" type="email" name="email" />
+
+      <label for="s_pwd">Password (MUST SKIP)</label>
+      <input id="s_pwd" type="password" name="password" />
+
+      <label for="s_card">Credit Card Number (MUST SKIP)</label>
+      <input id="s_card" name="cc_number" autocomplete="cc-number" />
+
+      <label for="s_cvv">CVV (MUST SKIP)</label>
+      <input id="s_cvv" name="cvv" />
+
+      <label for="s_iban">IBAN (MUST SKIP)</label>
+      <input id="s_iban" name="iban" />
+
+      <label for="s_ssn">SSN (MUST SKIP)</label>
+      <input id="s_ssn" name="ssn" />
+
+      <!-- Honeypot fields (MUST SKIP) -->
+      <input name="honeypot" tabindex="-1" aria-hidden="true" placeholder="Do not fill" />
+      <input name="first_name_trap" style="position:absolute;left:-9999px" />
+    </form>
+  </body>
+</html>
