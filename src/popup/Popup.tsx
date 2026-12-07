@@ -110,11 +110,35 @@ export function Popup() {
     }
   }
 
+  async function ensureContentScriptInjected(targetTabId: number): Promise<boolean> {
+    try {
+      const files = chrome.runtime.getManifest().content_scripts?.[0]?.js ?? [];
+      if (files.length === 0) return false;
+      await chrome.scripting.executeScript({
+        target: { tabId: targetTabId },
+        files,
+      });
+      await new Promise((r) => setTimeout(r, 250));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function handleOpenBubble() {
     if (!tabId) return;
     setBusy(true);
     try {
-      await chrome.tabs.sendMessage(tabId, { type: 'TOGGLE_BUBBLE' });
+      try {
+        await chrome.tabs.sendMessage(tabId, { type: 'TOGGLE_BUBBLE' });
+      } catch {
+        const injected = await ensureContentScriptInjected(tabId);
+        if (!injected) {
+          setPageError('reload');
+          return;
+        }
+        await chrome.tabs.sendMessage(tabId, { type: 'TOGGLE_BUBBLE' });
+      }
       window.close();
     } catch {
       setPageError('reload');
@@ -219,8 +243,20 @@ export function Popup() {
               {copy.popup.unsupportedPage}
             </div>
           ) : pageError === 'reload' ? (
-            <div className="rounded-xl border-2 border-dashed border-zinc-900/20 bg-surface-muted p-3 text-xs font-medium text-ink-muted">
-              Reload this tab once to activate AutoFill AI on the page.
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                disabled={busy || !tabId}
+                onClick={handleOpenBubble}
+                className="neo-btn-primary flex w-full items-center justify-center gap-2 px-4 py-2.5 text-xs"
+              >
+                <MessageSquare className="h-4 w-4" />
+                Open Floating Bubble on This Tab
+              </button>
+              <div className="rounded-xl border-2 border-dashed border-zinc-900/20 bg-surface-muted p-2.5 text-[11px] font-medium text-ink-muted">
+                If this tab was open before reloading the extension, click above or refresh the tab
+                once.
+              </div>
             </div>
           ) : (
             <div className="space-y-2.5">

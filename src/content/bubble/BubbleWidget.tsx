@@ -339,7 +339,10 @@ export function BubbleWidget({
   }
 
   const posStyle: React.CSSProperties = coords
-    ? { left: `${coords.x}px`, top: `${coords.y}px` }
+    ? {
+        left: `${Math.max(8, Math.min(coords.x, window.innerWidth - (expanded ? 380 : 68)))}px`,
+        top: `${Math.max(8, Math.min(coords.y, window.innerHeight - (expanded ? 540 : 68)))}px`,
+      }
     : settings.bubblePosition === 'bottom-left'
       ? { left: '20px', bottom: '20px' }
       : { right: '20px', bottom: '20px' };

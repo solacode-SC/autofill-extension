@@ -48,9 +48,22 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.commands.onCommand.addListener(async (command) => {
   if (command !== 'autofill-page') return;
   const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-  const tabId = tabs[0]?.id;
-  if (tabId) {
-    chrome.tabs.sendMessage(tabId, { type: 'TOGGLE_BUBBLE' }).catch(() => {});
+  const tab = tabs[0];
+  if (!tab?.id || !tab.url || !/^https?:|^file:/i.test(tab.url)) return;
+
+  try {
+    await chrome.tabs.sendMessage(tab.id, { type: 'TOGGLE_BUBBLE' });
+  } catch {
+    try {
+      const files = chrome.runtime.getManifest().content_scripts?.[0]?.js ?? [];
+      if (files.length > 0) {
+        await chrome.scripting.executeScript({ target: { tabId: tab.id }, files });
+        await new Promise((r) => setTimeout(r, 250));
+        await chrome.tabs.sendMessage(tab.id, { type: 'TOGGLE_BUBBLE' });
+      }
+    } catch {
+      // Restricted page
+    }
   }
 });
 

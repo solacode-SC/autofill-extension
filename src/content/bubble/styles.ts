@@ -22,6 +22,7 @@ export function buildBubbleCSS(accent: string, isDark: boolean): string {
     .af-wrap {
       position: fixed;
       z-index: 2147483647;
+      pointer-events: auto;
       font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
       color: ${fg};
       user-select: none;

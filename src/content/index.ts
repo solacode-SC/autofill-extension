@@ -119,7 +119,14 @@ function ensureMount() {
   if (reactRoot) return;
   const host = document.createElement('div');
   host.id = HOST_ID;
-  document.documentElement.appendChild(host);
+  host.style.setProperty('position', 'fixed', 'important');
+  host.style.setProperty('inset', '0', 'important');
+  host.style.setProperty('z-index', '2147483647', 'important');
+  host.style.setProperty('pointer-events', 'none', 'important');
+  host.style.setProperty('display', 'block', 'important');
+  host.style.setProperty('visibility', 'visible', 'important');
+  host.style.setProperty('opacity', '1', 'important');
+  (document.body ?? document.documentElement).appendChild(host);
   shadowRoot = host.attachShadow({ mode: 'open' });
   styleEl = document.createElement('style');
   shadowRoot.appendChild(styleEl);
