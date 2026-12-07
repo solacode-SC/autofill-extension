@@ -49,6 +49,32 @@ let lastFocusedEl: FillableElement | null = null;
 let observer: MutationObserver | null = null;
 let scanDebounceTimer: number | null = null;
 
+// Direct Alt+Shift+F fallback listener so the shortcut works immediately on any page
+// even if Chrome did not auto-bind the extension command shortcut.
+window.addEventListener(
+  'keydown',
+  (ev) => {
+    if (ev.altKey && ev.shiftKey && !ev.ctrlKey && !ev.metaKey && ev.code === 'KeyF') {
+      ev.preventDefault();
+      void toggleBubbleUI();
+    }
+  },
+  true
+);
+
+async function toggleBubbleUI() {
+  if (!settings) {
+    await initContentScript();
+  }
+  if (!settings || isBlockedSite || effectiveMode === 'never') return;
+  expanded = !expanded;
+  if (expanded) {
+    scannedFields = scanDocumentFields(document, activeProfile, settings, window.location.href);
+    crossOriginWarning = hasCrossOriginFormAction(document, window.location.origin);
+  }
+  renderBubble();
+}
+
 // Track last focused editable element outside the bubble for "Insert into focused field"
 document.addEventListener(
   'focusin',
@@ -334,11 +360,7 @@ chrome.runtime.onMessage.addListener((msg: ContentScriptRequest, _sender, sendRe
   }
 
   if (msg.type === 'TOGGLE_BUBBLE') {
-    if (!isBlockedSite && effectiveMode !== 'never') {
-      expanded = !expanded;
-      renderBubble();
-    }
-    sendResponse({ ok: true });
+    toggleBubbleUI().then(() => sendResponse({ ok: true }));
     return true;
   }
 
