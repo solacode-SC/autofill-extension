@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/TypeScript-Strict-18181b?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/React-18-18181b?style=flat-square&logo=react&logoColor=white" alt="React 18" />
   <img src="https://img.shields.io/badge/Languages-EN%20%7C%20FR%20%7C%20AR-6366f1?style=flat-square" alt="EN FR AR" />
-  <img src="https://img.shields.io/badge/Tests-28%20Passing-10b981?style=flat-square" alt="28 Tests Passing" />
+  <img src="https://img.shields.io/badge/Tests-32%20Passing-10b981?style=flat-square" alt="32 Tests Passing" />
   <img src="https://img.shields.io/badge/Privacy-Local--First-18181b?style=flat-square" alt="Local First" />
 </p>
 
@@ -39,6 +39,10 @@
 <div align="center">
   <img src="docs/workflow-animated.svg" alt="AutoFill AI 4-Step Animated Pipeline" width="100%" />
 </div>
+
+### New: Auto Job-Offer Match & CV Optimizer
+- Open any job listing and click the **AutoFill AI** toolbar icon → **Open Floating Bubble** (or press **`Ctrl+Shift+Y`** / **`Cmd+Shift+Y`**).
+- Switch to the **Match** tab to automatically **rank all saved profiles (`0–100%`)** against the opened job offer, switch to the best-matching profile in 1 click, view **missing ATS keywords** and prioritized **What to Update / Change** suggestions, and copy a ready-to-paste **Tailor Prompt** to rewrite your CV for that exact role.
 
 ---
 
@@ -85,7 +89,7 @@ npm run serve:test-pages
 | :--- | :--- |
 | `npm run dev` | Vite + CRXJS dev mode with HMR |
 | `npm run build` | `tsc --noEmit` + production Vite build → `dist/` |
-| `npm test` | Run all 28 Vitest + jsdom unit tests |
+| `npm test` | Run all 32 Vitest + jsdom unit tests |
 | `npm run lint` | Run ESLint across `src/`, `tests/`, and `scripts/` |
 | `npm run zip` | Package `dist/` into `autofill-ai-v1.0.0.zip` |
 | `npm run serve:test-pages` | Serve all 7 local test forms on port `4173` |
