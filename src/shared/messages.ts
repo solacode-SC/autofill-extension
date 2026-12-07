@@ -17,6 +17,7 @@ export interface ChatTurn {
 
 export type RuntimeRequest =
   | { type: 'GET_CONTENT_STATE' }
+  | { type: 'SET_ACTIVE_PROFILE'; profileId: string }
   | { type: 'UPDATE_SITE_RULE'; hostname: string; action: SiteAction }
   | { type: 'SAVE_BUBBLE_COORDS'; coords: BubbleCoords | null }
   | { type: 'OPEN_OPTIONS'; tab?: string }
@@ -26,6 +27,10 @@ export type RuntimeRequest =
       model?: string;
       provider?: Settings['ai']['provider'];
       baseUrl?: string;
+    }
+  | {
+      type: 'AI_ANALYZE_OFFER';
+      pageContext: string;
     }
   | {
       type: 'AI_IMPORT_CV';
@@ -64,6 +69,7 @@ export interface ContentStateResponse {
   ok: true;
   settings: Settings;
   activeProfile: Profile | null;
+  profiles: Profile[];
   hasApiKey: boolean;
   bubbleCoords: BubbleCoords | null;
 }

@@ -3,9 +3,11 @@ import {
   getActiveProfile,
   getApiKey,
   getBubbleCoords,
+  getProfiles,
   getSettings,
   saveBubbleCoords,
   saveSettings,
+  setActiveProfileId,
 } from '../core/storage';
 import { generateId, type Settings } from '../core/schema';
 import { AnthropicProvider } from '../core/ai/anthropic';
@@ -28,6 +30,10 @@ import {
   buildFallbackFillPrompt,
   buildGenerateTextPrompt,
 } from '../core/ai/prompts';
+import {
+  buildOfferAnalysisPrompt,
+  parseOfferAnalysisResponse,
+} from '../core/ai/offer-matcher';
 import type {
   ContentStateResponse,
   ErrorResponse,
@@ -151,9 +157,10 @@ async function handleRequest(msg: RuntimeRequest): Promise<RuntimeResponse | Con
   switch (msg.type) {
     case 'GET_CONTENT_STATE': {
       await ensureDefaultProfile();
-      const [settings, activeProfile, apiKey, bubbleCoords] = await Promise.all([
+      const [settings, activeProfile, profiles, apiKey, bubbleCoords] = await Promise.all([
         getSettings(),
         getActiveProfile(),
+        getProfiles(),
         getApiKey(),
         getBubbleCoords(),
       ]);
@@ -162,9 +169,15 @@ async function handleRequest(msg: RuntimeRequest): Promise<RuntimeResponse | Con
         ok: true,
         settings,
         activeProfile,
+        profiles,
         hasApiKey: apiKey.trim().length > 0,
         bubbleCoords,
       };
+    }
+
+    case 'SET_ACTIVE_PROFILE': {
+      await setActiveProfileId(msg.profileId);
+      return { ok: true };
     }
 
     case 'UPDATE_SITE_RULE': {
@@ -216,6 +229,33 @@ async function handleRequest(msg: RuntimeRequest): Promise<RuntimeResponse | Con
         msg.model
       );
       return { ok: true, model: `${res.info.label} (${res.model})` };
+    }
+
+    case 'AI_ANALYZE_OFFER': {
+      const [settings, apiKey, profiles, activeProfile] = await Promise.all([
+        getSettings(),
+        getApiKey(),
+        getProfiles(),
+        getActiveProfile(),
+      ]);
+      const fallback = activeProfile ?? profiles[0];
+      if (!fallback || profiles.length === 0) {
+        throw new AIError('UNKNOWN', 'No profiles found. Create or import a profile in Settings first.');
+      }
+      const { system, user } = buildOfferAnalysisPrompt(profiles, msg.pageContext);
+      const res = await generateWithAutoFallback(
+        apiKey,
+        settings.ai,
+        [{ role: 'user', content: user }],
+        {
+          system,
+          maxTokens: 2500,
+          temperature: 0.2,
+          timeoutMs: 45_000,
+        }
+      );
+      const analysis = parseOfferAnalysisResponse(res.text, fallback);
+      return { ok: true, analysis };
     }
 
     case 'AI_IMPORT_CV': {

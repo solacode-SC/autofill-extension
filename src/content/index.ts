@@ -28,6 +28,7 @@ const HOST_ID = 'autofill-ai-root';
 
 let settings: Settings | null = null;
 let activeProfile: Profile | null = null;
+let allProfiles: Profile[] = [];
 let hasApiKey = false;
 let bubbleCoords: BubbleCoords | null = null;
 let scannedFields: ScannedField[] = [];
@@ -167,6 +168,9 @@ function renderBubble() {
     React.createElement(BubbleWidget, {
       settings,
       fields: scannedFields,
+      profiles: allProfiles,
+      activeProfileId: activeProfile?.id ?? null,
+      pageUrl: window.location.href,
       hasApiKey,
       canUndo: canUndoFill(),
       crossOriginWarning,
@@ -177,6 +181,13 @@ function renderBubble() {
       onToggleExpanded: (next: boolean) => {
         expanded = next;
         renderBubble();
+      },
+      onSwitchProfile: async (profileId: string) => {
+        const nextProf = allProfiles.find((p) => p.id === profileId);
+        if (!nextProf) return;
+        activeProfile = nextProf;
+        await chrome.runtime.sendMessage({ type: 'SET_ACTIVE_PROFILE', profileId });
+        rescan();
       },
       onDismissAsk: () => {
         askDismissed = true;
@@ -265,6 +276,7 @@ async function initContentScript() {
     if (!resp?.ok) return;
     settings = resp.settings;
     activeProfile = resp.activeProfile;
+    allProfiles = resp.profiles ?? (resp.activeProfile ? [resp.activeProfile] : []);
     hasApiKey = resp.hasApiKey;
     bubbleCoords = resp.bubbleCoords;
 

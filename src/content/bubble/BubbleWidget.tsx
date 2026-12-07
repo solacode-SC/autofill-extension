@@ -1,12 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ScannedField } from '../../core/matcher';
-import type { BubbleCoords, Settings } from '../../core/schema';
+import type { BubbleCoords, Profile, Settings } from '../../core/schema';
 import type { ChatTurn, RuntimeResponse } from '../../shared/messages';
+import {
+  buildLocalTailorPrompt,
+  rankProfilesLocally,
+  type OfferAnalysis,
+} from '../../core/ai/offer-matcher';
 import { t } from '../../shared/i18n';
 
 export interface BubbleWidgetProps {
   settings: Settings;
   fields: ScannedField[];
+  profiles: Profile[];
+  activeProfileId: string | null;
+  pageUrl: string;
   hasApiKey: boolean;
   canUndo: boolean;
   crossOriginWarning: boolean;
@@ -15,6 +23,7 @@ export interface BubbleWidgetProps {
   toastMessage: string | null;
   expanded: boolean;
   onToggleExpanded: (next: boolean) => void;
+  onSwitchProfile: (profileId: string) => void;
   onDismissAsk: () => void;
   onFillSelected: (enabledIds: Set<string>) => void;
   onApplyAISuggestions: (suggestions: Record<string, string>) => void;
@@ -25,11 +34,14 @@ export interface BubbleWidgetProps {
   getPageContext: () => string;
 }
 
-type BubbleTab = 'fill' | 'write' | 'chat';
+type BubbleTab = 'fill' | 'match' | 'write' | 'chat';
 
 export function BubbleWidget({
   settings,
   fields,
+  profiles,
+  activeProfileId,
+  pageUrl,
   hasApiKey,
   canUndo,
   crossOriginWarning,
@@ -38,6 +50,7 @@ export function BubbleWidget({
   toastMessage,
   expanded,
   onToggleExpanded,
+  onSwitchProfile,
   onDismissAsk,
   onFillSelected,
   onApplyAISuggestions,
@@ -95,6 +108,71 @@ export function BubbleWidget({
   const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
+
+  // Offer Match & Optimizer tab state (auto based on opened window)
+  const [offerAnalysis, setOfferAnalysis] = useState<OfferAnalysis | null>(null);
+  const [offerLoading, setOfferLoading] = useState(false);
+  const [offerError, setOfferError] = useState<string | null>(null);
+  const [promptCopied, setPromptCopied] = useState(false);
+  const lastAnalyzedUrlRef = useRef<string>('');
+
+  // Instant zero-latency local profile ranking against the opened window
+  const localMatch = useMemo(() => {
+    const ctx = getPageContext();
+    const { ranked } = rankProfilesLocally(profiles, ctx);
+    const top = ranked[0];
+    const bestProf =
+      profiles.find((p) => p.id === top?.profileId) ?? profiles[0] ?? null;
+    const localPrompt = bestProf
+      ? buildLocalTailorPrompt(bestProf, document.title, ctx, top?.missingKeywords ?? [])
+      : '';
+    return { ranked, top, localPrompt };
+  }, [profiles, getPageContext]);
+
+  const runDeepOfferAnalysis = useCallback(async () => {
+    if (!hasApiKey || profiles.length === 0) return;
+    setOfferLoading(true);
+    setOfferError(null);
+    lastAnalyzedUrlRef.current = pageUrl;
+    try {
+      const resp = (await chrome.runtime.sendMessage({
+        type: 'AI_ANALYZE_OFFER',
+        pageContext: getPageContext(),
+      })) as RuntimeResponse<{ analysis: OfferAnalysis }>;
+
+      if (!resp.ok) {
+        setOfferError(resp.error);
+        return;
+      }
+      setOfferAnalysis(resp.analysis);
+    } catch (err) {
+      setOfferError(err instanceof Error ? err.message : 'Offer analysis failed.');
+    } finally {
+      setOfferLoading(false);
+    }
+  }, [hasApiKey, profiles.length, pageUrl, getPageContext]);
+
+  // Auto-analyze the opened window whenever the user opens the Match tab on a new page
+  useEffect(() => {
+    if (
+      expanded &&
+      activeTab === 'match' &&
+      hasApiKey &&
+      settings.ai.sendPageContext &&
+      lastAnalyzedUrlRef.current !== pageUrl &&
+      !offerLoading
+    ) {
+      runDeepOfferAnalysis();
+    }
+  }, [
+    expanded,
+    activeTab,
+    hasApiKey,
+    settings.ai.sendPageContext,
+    pageUrl,
+    offerLoading,
+    runDeepOfferAnalysis,
+  ]);
 
   // Keyboard Escape to close panel
   useEffect(() => {
@@ -338,6 +416,15 @@ export function BubbleWidget({
             >
               {copy.bubble.tabFill} ({fillableFields.length})
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'match'}
+              className={`af-tab ${activeTab === 'match' ? 'active' : ''}`}
+              onClick={() => setActiveTab('match')}
+            >
+              Match {offerAnalysis ? `${offerAnalysis.overallScore}%` : localMatch.top ? `${localMatch.top.score}%` : ''}
+            </button>
             {settings.ai.allowCoverLetter && (
               <button
                 type="button"
@@ -484,7 +571,199 @@ export function BubbleWidget({
               </>
             )}
 
-            {/* TAB 2: WRITE */}
+            {/* TAB 2: OFFER MATCH & CV OPTIMIZER (AUTO BASED ON OPENED WINDOW) */}
+            {activeTab === 'match' && (
+              <>
+                <div
+                  className="af-field-row"
+                  style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}
+                >
+                  <div className="af-row" style={{ justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.7 }}>
+                        OPENED OFFER MATCH
+                      </div>
+                      <div style={{ fontSize: 13, fontWeight: 800 }}>
+                        {offerAnalysis?.offerTitle || document.title || 'Current Page'}
+                      </div>
+                    </div>
+                    <span
+                      className="af-conf"
+                      style={{ fontSize: 13, padding: '4px 10px', background: '#dcfce7' }}
+                    >
+                      {offerAnalysis?.overallScore ?? localMatch.top?.score ?? 0}%
+                    </span>
+                  </div>
+
+                  <div className="af-row" style={{ justifyContent: 'space-between' }}>
+                    <span className="af-note">
+                      Best profile:{' '}
+                      <strong>
+                        {offerAnalysis?.bestProfileName ?? localMatch.top?.profileName ?? 'None'}
+                      </strong>
+                    </span>
+                    <button
+                      type="button"
+                      className="af-btn"
+                      disabled={offerLoading || !hasApiKey}
+                      onClick={runDeepOfferAnalysis}
+                      style={{ padding: '4px 9px', fontSize: 11 }}
+                    >
+                      {offerLoading ? 'Analyzing...' : offerAnalysis ? '↻ Re-analyze' : '✦ Deep AI'}
+                    </button>
+                  </div>
+                </div>
+
+                {offerError && <div className="af-err">{offerError}</div>}
+
+                {/* Ranked Profiles */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <div style={{ fontSize: 11, fontWeight: 800 }}>RANKED PROFILES</div>
+                  {(offerAnalysis?.rankedProfiles.length
+                    ? offerAnalysis.rankedProfiles
+                    : localMatch.ranked.map((r) => ({
+                        profileId: r.profileId,
+                        profileName: r.profileName,
+                        score: r.score,
+                        reason:
+                          r.matchedKeywords.length > 0
+                            ? `Matches: ${r.matchedKeywords.slice(0, 4).join(', ')}`
+                            : 'Local profile score',
+                      }))
+                  ).map((rp, idx) => {
+                    const isCurrent = rp.profileId === activeProfileId;
+                    return (
+                      <div key={rp.profileId} className="af-field-row">
+                        <div className="af-field-meta">
+                          <div className="af-field-label">
+                            #{idx + 1} {rp.profileName} {isCurrent ? '(Active)' : ''}
+                          </div>
+                          {rp.reason && <div className="af-field-val">{rp.reason}</div>}
+                        </div>
+                        <span className="af-conf">{rp.score}%</span>
+                        {!isCurrent && (
+                          <button
+                            type="button"
+                            className="af-btn"
+                            style={{ padding: '3px 7px', fontSize: 10 }}
+                            onClick={() => onSwitchProfile(rp.profileId)}
+                          >
+                            Use
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Missing Keywords */}
+                {(offerAnalysis?.missingKeywords.length ||
+                  (localMatch.top?.missingKeywords.length ?? 0) > 0) && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                    <div style={{ fontSize: 11, fontWeight: 800 }}>MISSING KEYWORDS</div>
+                    <div className="af-row">
+                      {(offerAnalysis?.missingKeywords.length
+                        ? offerAnalysis.missingKeywords
+                        : localMatch.top?.missingKeywords ?? []
+                      ).map((kw) => (
+                        <span
+                          key={kw}
+                          style={{
+                            fontSize: 10,
+                            fontWeight: 700,
+                            padding: '2px 7px',
+                            borderRadius: 999,
+                            background: '#ffe4e6',
+                            color: '#9f1239',
+                            border: '1.5px solid #18181b',
+                          }}
+                        >
+                          + {kw}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Must Update / Change Checklist */}
+                {offerAnalysis && offerAnalysis.mustUpdate.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <div style={{ fontSize: 11, fontWeight: 800 }}>WHAT TO UPDATE / CHANGE</div>
+                    {offerAnalysis.mustUpdate.map((item, i) => (
+                      <div
+                        key={i}
+                        className="af-field-row"
+                        style={{ flexDirection: 'column', alignItems: 'stretch', gap: 3 }}
+                      >
+                        <div className="af-row" style={{ justifyContent: 'space-between' }}>
+                          <strong style={{ fontSize: 11 }}>{item.section}</strong>
+                          <span
+                            style={{
+                              fontSize: 9,
+                              fontWeight: 800,
+                              textTransform: 'uppercase',
+                              padding: '1px 6px',
+                              borderRadius: 999,
+                              border: '1px solid #18181b',
+                              background:
+                                item.priority === 'high'
+                                  ? '#ffe4e6'
+                                  : item.priority === 'medium'
+                                    ? '#fef3c7'
+                                    : '#eef2ff',
+                              color: '#18181b',
+                            }}
+                          >
+                            {item.priority}
+                          </span>
+                        </div>
+                        {item.currentIssue && (
+                          <div className="af-note">Issue: {item.currentIssue}</div>
+                        )}
+                        <div style={{ fontSize: 11, fontWeight: 600 }}>
+                          → {item.suggestedChange}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Ready-to-Copy Tailor Prompt */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <div className="af-row" style={{ justifyContent: 'space-between' }}>
+                    <span style={{ fontSize: 11, fontWeight: 800 }}>
+                      COPYABLE TAILOR PROMPT
+                    </span>
+                    <button
+                      type="button"
+                      className="af-btn af-btn-primary"
+                      style={{ padding: '4px 10px', fontSize: 11 }}
+                      onClick={() => {
+                        const textToCopy =
+                          offerAnalysis?.tailorPrompt || localMatch.localPrompt;
+                        navigator.clipboard?.writeText(textToCopy).catch(() => {});
+                        setPromptCopied(true);
+                        setTimeout(() => setPromptCopied(false), 1600);
+                      }}
+                    >
+                      {promptCopied ? 'Copied ✓' : 'Copy Prompt'}
+                    </button>
+                  </div>
+                  <textarea
+                    className="af-textarea"
+                    rows={5}
+                    readOnly
+                    value={offerAnalysis?.tailorPrompt || localMatch.localPrompt}
+                  />
+                  <div className="af-note">
+                    Paste this prompt into any AI to get an ATS-optimized CV &amp; bullets tailored
+                    to this exact offer.
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* TAB 3: WRITE */}
             {activeTab === 'write' && (
               <>
                 <div className="af-row">

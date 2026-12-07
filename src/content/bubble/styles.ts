@@ -139,9 +139,9 @@ export function buildBubbleCSS(accent: string, isDark: boolean): string {
     }
     .af-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 8px 12px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 10px;
       background: ${card};
       border-bottom: 2px solid ${border};
     }
@@ -149,9 +149,9 @@ export function buildBubbleCSS(accent: string, isDark: boolean): string {
       border: 2px solid transparent;
       background: transparent;
       color: ${muted};
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 6px 8px;
+      padding: 6px 4px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 130ms ease;
