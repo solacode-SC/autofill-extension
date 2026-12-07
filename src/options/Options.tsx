@@ -287,34 +287,40 @@ export function Options() {
             );
           })}
         </nav>
+
+        {/* Hanging Pastel Status Pills — physically pinned to the header bottom border */}
+        <div className="pointer-events-none absolute inset-x-0 top-full hidden md:block">
+          <div className="mx-auto flex max-w-7xl items-start justify-around px-10">
+            {hangingTags.map((tag) => (
+              <button
+                key={tag.label}
+                type="button"
+                onClick={() => setTab(tag.targetTab)}
+                className="pointer-events-auto group relative flex flex-col items-center"
+              >
+                {/* Pin dot sitting directly on the header bottom border */}
+                <span className="-mt-[6px] h-2.5 w-2.5 rounded-full border border-white bg-zinc-900 dark:border-slate-900 dark:bg-slate-200" />
+                {/* String hanging straight down from the pin */}
+                <span className="h-4 w-[2px] bg-zinc-900 dark:bg-slate-300" />
+                {/* Tilted pastel tag */}
+                <span
+                  className={`neo-pill -mt-0.5 px-3.5 py-0.5 text-xs text-zinc-900 transition-transform group-hover:scale-105 ${tag.tilt}`}
+                  style={{ backgroundColor: tag.bg }}
+                >
+                  {tag.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
       </header>
 
-      {/* Full-Page Content Area (offset for fixed header) */}
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-32 sm:px-8 md:pt-24">
-        {/* Hanging Pastel Status Pills */}
-        <div className="mb-8 mt-2 hidden flex-wrap items-start justify-around gap-3 px-4 md:flex">
-          {hangingTags.map((tag) => (
-            <button
-              key={tag.label}
-              type="button"
-              onClick={() => setTab(tag.targetTab)}
-              className={`group relative flex flex-col items-center transition-transform hover:scale-105 ${tag.tilt}`}
-            >
-              <span className="h-3 w-[2px] bg-zinc-900 dark:bg-slate-400" />
-              <span
-                className="neo-pill -mt-0.5 px-3.5 py-1 text-xs text-zinc-900"
-                style={{ backgroundColor: tag.bg }}
-              >
-                {tag.label}
-              </span>
-            </button>
-          ))}
-        </div>
-
+      {/* Full-Page Content Area (offset for fixed header + hanging pills) */}
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-32 sm:px-8 md:pt-36">
         {/* Main 2-Column Full-Page Workspace */}
         <div className="grid items-start gap-7 lg:grid-cols-[320px_1fr]">
           {/* Left Sticky Action Card with Peeking Mascot */}
-          <aside className="lg:sticky lg:top-24">
+          <aside className="lg:sticky lg:top-36">
             <div className="relative pt-11">
               <div className="pointer-events-none absolute -top-1 left-1/2 z-10 -translate-x-1/2">
                 <PeekingMascot className="h-16 w-28" />
