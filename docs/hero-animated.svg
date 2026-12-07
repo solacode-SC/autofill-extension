@@ -1,275 +1,372 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="100%" role="img" aria-label="AutoFill AI studio animated hero with DocuBot avatar">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" role="img" aria-label="AutoFill AI — Premium Studio Animated Hero">
   <defs>
-    <style>
-      .paper { fill: #f7f6f2; }
-      .card { fill: #ffffff; stroke: #18181b; stroke-width: 2.6; }
-      .ink { stroke: #18181b; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .ink-thin { stroke: #18181b; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .title { fill: #18181b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-weight: 900; letter-spacing: 1.4px; }
-      .muted { fill: #52525b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
-      .mono { fill: #18181b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 800; }
+    <!-- Studio Paper & Ambient Gradients -->
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdfcf9" />
+      <stop offset="55%" stop-color="#f6f4ec" />
+      <stop offset="100%" stop-color="#efede3" />
+    </linearGradient>
+    <radialGradient id="ambientIndigo" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.16" />
+      <stop offset="65%" stop-color="#8b5cf6" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ambientMint" cx="18%" cy="78%" r="36%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="shimmerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
 
-      /* Studio Easing Keyframes */
+    <!-- Subtle Dot Grid Pattern -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#18181b" opacity="0.09" />
+    </pattern>
+
+    <!-- Typing Reveal Clip Paths -->
+    <clipPath id="typeClip1"><rect x="364" y="156" height="16" class="clip1" /></clipPath>
+    <clipPath id="typeClip2"><rect x="364" y="186" height="16" class="clip2" /></clipPath>
+    <clipPath id="typeClip3"><rect x="364" y="216" height="16" class="clip3" /></clipPath>
+
+    <style>
+      .ink-card { fill: #ffffff; stroke: #18181b; stroke-width: 2.5; }
+      .ink-shadow { fill: #18181b; }
+      .ink-line { stroke: #18181b; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .sans-bold { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-weight: 900; fill: #18181b; }
+      .sans-med { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-weight: 600; fill: #52525b; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; }
+
+      /* Smooth Studio Keyframes */
+      @keyframes floatLeft {
+        0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+        50% { transform: translateY(-8px) rotate(-1.5deg); }
+      }
+      @keyframes floatRight {
+        0%, 100% { transform: translateY(0px) rotate(2.5deg); }
+        50% { transform: translateY(8px) rotate(1.5deg); }
+      }
       @keyframes avatarBob {
         0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-4px); }
+        50% { transform: translateY(-4.5px); }
       }
       @keyframes eyeBlink {
-        0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
-        46%, 94% { transform: scaleY(0.08); }
+        0%, 45%, 49%, 93%, 97%, 100% { transform: scaleY(1); }
+        47%, 95% { transform: scaleY(0.08); }
       }
-      @keyframes earSwayL {
+      @keyframes earL {
         0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(-9deg); }
+        50% { transform: rotate(-10deg); }
       }
-      @keyframes earSwayR {
+      @keyframes earR {
         0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(9deg); }
+        50% { transform: rotate(10deg); }
       }
-      @keyframes pawWave {
-        0%, 70%, 100% { transform: rotate(0deg); }
-        76%, 84% { transform: rotate(-16deg); }
-        80%, 88% { transform: rotate(8deg); }
+      @keyframes wavePaw {
+        0%, 68%, 100% { transform: rotate(0deg); }
+        74%, 82% { transform: rotate(-18deg); }
+        78%, 86% { transform: rotate(10deg); }
       }
-      @keyframes walkDrift1 {
-        0%, 100% { transform: translate(0px, 0px); }
-        50% { transform: translate(8px, -5px); }
+      @keyframes beamFlow {
+        to { stroke-dashoffset: -28; }
       }
-      @keyframes walkDrift2 {
-        0%, 100% { transform: translate(0px, 0px); }
-        50% { transform: translate(-9px, 5px); }
+      @keyframes reveal1 {
+        0%, 6% { width: 0px; }
+        22%, 86% { width: 170px; }
+        95%, 100% { width: 0px; }
       }
-      @keyframes planeGlide {
-        0% { transform: translate(-20px, 12px) rotate(-6deg); opacity: 0; }
-        15%, 80% { opacity: 0.7; }
-        100% { transform: translate(65px, -28px) rotate(-10deg); opacity: 0; }
+      @keyframes reveal2 {
+        0%, 20% { width: 0px; }
+        38%, 86% { width: 170px; }
+        95%, 100% { width: 0px; }
       }
-      @keyframes dashBeam {
-        to { stroke-dashoffset: -24; }
-      }
-      @keyframes fillRow1 {
-        0%, 8% { width: 0px; }
-        24%, 84% { width: 120px; }
-        94%, 100% { width: 0px; }
-      }
-      @keyframes fillRow2 {
-        0%, 22% { width: 0px; }
-        38%, 84% { width: 146px; }
-        94%, 100% { width: 0px; }
-      }
-      @keyframes fillRow3 {
+      @keyframes reveal3 {
         0%, 36% { width: 0px; }
-        52%, 84% { width: 108px; }
-        94%, 100% { width: 0px; }
+        54%, 86% { width: 170px; }
+        95%, 100% { width: 0px; }
       }
-      @keyframes popIn {
-        0%, 50% { transform: scale(0.3); opacity: 0; }
-        60%, 84% { transform: scale(1); opacity: 1; }
-        94%, 100% { transform: scale(0.3); opacity: 0; }
+      @keyframes popTag {
+        0%, 50% { transform: scale(0.4); opacity: 0; }
+        60%, 86% { transform: scale(1); opacity: 1; }
+        95%, 100% { transform: scale(0.4); opacity: 0; }
       }
-      @keyframes badgeSpring {
+      @keyframes speechPop {
+        0%, 58% { transform: translateY(6px) scale(0.85); opacity: 0; }
+        66%, 86% { transform: translateY(0px) scale(1); opacity: 1; }
+        94%, 100% { transform: translateY(6px) scale(0.85); opacity: 0; }
+      }
+      @keyframes badgeHop {
         0%, 100% { transform: translateY(0px); }
         50% { transform: translateY(-5px); }
       }
-      @keyframes sparkSpin {
-        0%, 100% { transform: scale(0.85) rotate(0deg); }
-        50% { transform: scale(1.18) rotate(18deg); }
+      @keyframes sparkGlow {
+        0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.75; }
+        50% { transform: scale(1.2) rotate(18deg); opacity: 1; }
+      }
+      @keyframes dotPulse {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @keyframes shimmerSlide {
+        0% { transform: translateX(-140px); }
+        100% { transform: translateX(260px); }
       }
 
+      .left-card { transform-origin: 138px 250px; animation: floatLeft 5.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+      .right-card { transform-origin: 822px 260px; animation: floatRight 5.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
       .avatar { animation: avatarBob 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-      .eye-l { transform-origin: 436px 50px; animation: eyeBlink 4.6s ease-in-out infinite; }
-      .eye-r { transform-origin: 464px 50px; animation: eyeBlink 4.6s ease-in-out infinite; }
-      .ear-l { transform-origin: 436px 32px; animation: earSwayL 3.4s ease-in-out infinite; }
-      .ear-r { transform-origin: 464px 32px; animation: earSwayR 3.4s ease-in-out infinite; }
-      .paw-r { transform-origin: 472px 72px; animation: pawWave 4.2s ease-in-out infinite; }
-      .buddy1 { animation: walkDrift1 5.2s ease-in-out infinite; }
-      .buddy2 { animation: walkDrift2 6s ease-in-out infinite; }
-      .plane { animation: planeGlide 6.5s ease-in-out infinite; }
-      .beam { stroke: #6366f1; stroke-width: 2.2; stroke-dasharray: 6 6; fill: none; animation: dashBeam 1s linear infinite; }
-      .row1 { animation: fillRow1 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .row2 { animation: fillRow2 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .row3 { animation: fillRow3 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .check { transform-origin: 584px 206px; animation: popIn 5.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-      .link-pill { transform-origin: 486px 204px; animation: popIn 5.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-      .b1 { animation: badgeSpring 3.2s ease-in-out 0s infinite; }
-      .b2 { animation: badgeSpring 3.2s ease-in-out 0.3s infinite; }
-      .b3 { animation: badgeSpring 3.2s ease-in-out 0.6s infinite; }
-      .b4 { animation: badgeSpring 3.2s ease-in-out 0.9s infinite; }
-      .spark1 { transform-origin: 506px 38px; animation: sparkSpin 3s ease-in-out infinite; }
+      .eye-l { transform-origin: 465px 76px; animation: eyeBlink 4.8s ease-in-out infinite; }
+      .eye-r { transform-origin: 495px 76px; animation: eyeBlink 4.8s ease-in-out infinite; }
+      .ear-l { transform-origin: 466px 56px; animation: earL 3.4s ease-in-out infinite; }
+      .ear-r { transform-origin: 494px 56px; animation: earR 3.4s ease-in-out infinite; }
+      .paw-r { transform-origin: 504px 102px; animation: wavePaw 4.5s ease-in-out infinite; }
+      .beam { stroke: #6366f1; stroke-width: 2.4; stroke-dasharray: 7 7; fill: none; animation: beamFlow 1.05s linear infinite; }
+      .beam-mint { stroke: #10b981; stroke-width: 2.2; stroke-dasharray: 6 6; fill: none; animation: beamFlow 1.2s linear infinite reverse; }
+      .clip1 { animation: reveal1 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .clip2 { animation: reveal2 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .clip3 { animation: reveal3 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .pop-badge { transform-origin: 576px 194px; animation: popTag 6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+      .speech { transform-origin: 556px 68px; animation: speechPop 6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+      .b1 { animation: badgeHop 3.4s ease-in-out 0s infinite; }
+      .b2 { animation: badgeHop 3.4s ease-in-out 0.32s infinite; }
+      .b3 { animation: badgeHop 3.4s ease-in-out 0.64s infinite; }
+      .b4 { animation: badgeHop 3.4s ease-in-out 0.96s infinite; }
+      .spark { transform-origin: 416px 58px; animation: sparkGlow 2.8s ease-in-out infinite; }
+      .pdot1 { animation: dotPulse 2s ease-in-out 0s infinite; }
+      .pdot2 { animation: dotPulse 2s ease-in-out 0.5s infinite; }
+      .pdot3 { animation: dotPulse 2s ease-in-out 1s infinite; }
+      .shimmer { animation: shimmerSlide 3.6s ease-in-out infinite; }
     </style>
   </defs>
 
-  <!-- Outer Editorial Paper Frame -->
-  <rect x="8" y="8" width="884" height="474" rx="24" class="paper" stroke="#18181b" stroke-width="2.6" />
+  <!-- Outer Rounded Editorial Studio Frame -->
+  <rect x="8" y="8" width="944" height="524" rx="26" fill="url(#paperGrad)" stroke="#18181b" stroke-width="2.6" />
+  <rect x="10" y="10" width="940" height="520" rx="24" fill="url(#dotGrid)" />
+  <rect x="10" y="10" width="940" height="520" rx="24" fill="url(#ambientIndigo)" />
+  <rect x="10" y="10" width="940" height="520" rx="24" fill="url(#ambientMint)" />
 
-  <!-- Subtle Dot Grid Texture -->
-  <g fill="#18181b" opacity="0.06">
-    <circle cx="48" cy="48" r="1.5" /><circle cx="98" cy="48" r="1.5" /><circle cx="148" cy="48" r="1.5" />
-    <circle cx="752" cy="48" r="1.5" /><circle cx="802" cy="48" r="1.5" /><circle cx="852" cy="48" r="1.5" />
-    <circle cx="48" cy="442" r="1.5" /><circle cx="98" cy="442" r="1.5" /><circle cx="802" cy="442" r="1.5" /><circle cx="852" cy="442" r="1.5" />
+  <!-- Top Minimal Studio Browser Bar -->
+  <line x1="10" y1="42" x2="950" y2="42" stroke="#18181b" stroke-width="1.6" opacity="0.16" />
+  <circle cx="34" cy="25" r="5" fill="#18181b" />
+  <circle cx="51" cy="25" r="5" fill="#ffffff" stroke="#18181b" stroke-width="1.6" />
+  <circle cx="68" cy="25" r="5" fill="#ffffff" stroke="#18181b" stroke-width="1.6" />
+  <rect x="390" y="16" width="180" height="18" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.4" opacity="0.85" />
+  <text x="480" y="28.5" text-anchor="middle" class="mono" font-size="9.5" fill="#52525b">chrome://autofill-ai · mv3</text>
+  <rect x="854" y="16" width="76" height="18" rx="9" fill="#dcfce7" stroke="#18181b" stroke-width="1.4" />
+  <circle cx="866" cy="25" r="3" fill="#10b981" class="pdot1" />
+  <text x="897" y="28.5" text-anchor="middle" class="mono" font-size="9" fill="#065f46">v1.0 LIVE</text>
+
+  <!-- Animated Bezier Energy Beams Connecting Left & Right Satellite Cards to Hero -->
+  <path d="M236 250 C268 250, 266 205, 294 205" class="beam" />
+  <path d="M724 268 C692 268, 694 218, 666 218" class="beam-mint" />
+
+  <!-- LEFT FLOATING SATELLITE CARD: CV + HYPERLINKS PARSER -->
+  <g class="left-card">
+    <rect x="44" y="156" width="194" height="218" rx="16" class="ink-shadow" />
+    <rect x="40" y="152" width="194" height="218" rx="16" class="ink-card" />
+    <!-- Mini Header -->
+    <rect x="40" y="152" width="194" height="32" rx="15" fill="#eef2ff" />
+    <line x1="40" y1="184" x2="234" y2="184" stroke="#18181b" stroke-width="2" />
+    <text x="56" y="172" class="mono" font-size="10" fill="#4f46e5">01 · CV PARSED ✓</text>
+    <!-- Mini Profile Header -->
+    <circle cx="68" cy="212" r="14" fill="#fef3c7" stroke="#18181b" stroke-width="1.8" />
+    <text x="68" y="216" text-anchor="middle" class="sans-bold" font-size="11">YB</text>
+    <text x="90" y="209" class="sans-bold" font-size="11.5">Yasmine Benali</text>
+    <text x="90" y="223" class="sans-med" font-size="9.5">Staff Frontend Eng.</text>
+    <!-- Mini Parsed Fields -->
+    <rect x="54" y="238" width="166" height="22" rx="6" fill="#f7f6f2" stroke="#18181b" stroke-width="1.4" />
+    <text x="62" y="252" class="mono" font-size="9" fill="#18181b">yasmine@dev.io</text>
+    <rect x="54" y="266" width="166" height="22" rx="6" fill="#f7f6f2" stroke="#18181b" stroke-width="1.4" />
+    <text x="62" y="280" class="mono" font-size="9" fill="#18181b">+33 6 12 34 56 78</text>
+    <!-- Extracted Hyperlink Pills -->
+    <text x="54" y="305" class="mono" font-size="8.5" fill="#71717a">EMBEDDED LINKS</text>
+    <rect x="54" y="313" width="52" height="20" rx="10" fill="#eef2ff" stroke="#18181b" stroke-width="1.4" />
+    <text x="80" y="326" text-anchor="middle" class="mono" font-size="8.5" fill="#4f46e5">LinkedIn</text>
+    <rect x="112" y="313" width="48" height="20" rx="10" fill="#dcfce7" stroke="#18181b" stroke-width="1.4" />
+    <text x="136" y="326" text-anchor="middle" class="mono" font-size="8.5" fill="#065f46">GitHub</text>
+    <rect x="166" y="313" width="52" height="20" rx="10" fill="#fef3c7" stroke="#18181b" stroke-width="1.4" />
+    <text x="192" y="326" text-anchor="middle" class="mono" font-size="8.5" fill="#92400e">Web ↗</text>
+    <text x="54" y="355" class="mono" font-size="8.5" fill="#10b981">● PDF / DOCX / TXT</text>
   </g>
 
-  <!-- Background Sketch World (Editorial Comic Characters & Paper Plane) -->
-  <g class="plane">
-    <path d="M84 128 L128 112 L106 144 L100 132 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.8" stroke-linejoin="round" />
-    <line x1="100" y1="132" x2="128" y2="112" class="ink-thin" />
+  <!-- RIGHT FLOATING SATELLITE CARD: ANY AI AUTO-DETECT + SAFETY SHIELD -->
+  <g class="right-card">
+    <rect x="730" y="168" width="194" height="218" rx="16" class="ink-shadow" />
+    <rect x="726" y="164" width="194" height="218" rx="16" class="ink-card" />
+    <!-- Mini Header -->
+    <rect x="726" y="164" width="194" height="32" rx="15" fill="#dcfce7" />
+    <line x1="726" y1="196" x2="920" y2="196" stroke="#18181b" stroke-width="2" />
+    <text x="742" y="184" class="mono" font-size="10" fill="#065f46">02 · ANY AI KEY ⚡</text>
+    <!-- Auto-Detected Provider Pills -->
+    <rect x="740" y="210" width="80" height="22" rx="8" fill="#18181b" />
+    <circle cx="751" cy="221" r="3" fill="#4ade80" class="pdot1" />
+    <text x="786" y="224" text-anchor="middle" class="mono" font-size="9" fill="#ffffff">DeepSeek</text>
+
+    <rect x="826" y="210" width="80" height="22" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+    <circle cx="837" cy="221" r="3" fill="#6366f1" class="pdot2" />
+    <text x="872" y="224" text-anchor="middle" class="mono" font-size="9" fill="#18181b">OpenAI</text>
+
+    <rect x="740" y="238" width="80" height="22" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+    <circle cx="751" cy="249" r="3" fill="#f59e0b" class="pdot3" />
+    <text x="786" y="252" text-anchor="middle" class="mono" font-size="9" fill="#18181b">Claude</text>
+
+    <rect x="826" y="238" width="80" height="22" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+    <circle cx="837" cy="249" r="3" fill="#0ea5e9" class="pdot1" />
+    <text x="872" y="252" text-anchor="middle" class="mono" font-size="9" fill="#18181b">Gemini</text>
+
+    <!-- Zero-Trust Divider -->
+    <line x1="740" y1="276" x2="906" y2="276" stroke="#18181b" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.35" />
+    <text x="740" y="294" class="mono" font-size="9" fill="#18181b">🛡️ ZERO-TRUST GUARD</text>
+    <rect x="740" y="303" width="52" height="19" rx="6" fill="#ffe4e6" stroke="#18181b" stroke-width="1.3" />
+    <text x="766" y="316" text-anchor="middle" class="mono" font-size="8.5" fill="#be123c">✕ PWD</text>
+    <rect x="797" y="303" width="52" height="19" rx="6" fill="#ffe4e6" stroke="#18181b" stroke-width="1.3" />
+    <text x="823" y="316" text-anchor="middle" class="mono" font-size="8.5" fill="#be123c">✕ CVV</text>
+    <rect x="854" y="303" width="52" height="19" rx="6" fill="#ffe4e6" stroke="#18181b" stroke-width="1.3" />
+    <text x="880" y="316" text-anchor="middle" class="mono" font-size="8.5" fill="#be123c">✕ IBAN</text>
+
+    <rect x="740" y="334" width="166" height="32" rx="10" fill="#f7f6f2" stroke="#18181b" stroke-width="1.5" />
+    <text x="823" y="348" text-anchor="middle" class="mono" font-size="8.5" fill="#18181b">LOCAL STORAGE ONLY</text>
+    <text x="823" y="360" text-anchor="middle" class="sans-med" font-size="8.5">Zero telemetry · Undoable</text>
   </g>
 
-  <g class="buddy1" opacity="0.7">
-    <circle cx="118" cy="268" r="14" fill="#ffffff" stroke="#18181b" stroke-width="2" />
-    <path d="M106 284 Q118 280 130 284 L133 316 L103 316 Z" fill="#ffffff" stroke="#18181b" stroke-width="2" />
-    <circle cx="114" cy="267" r="1.8" fill="#18181b" /><circle cx="122" cy="267" r="1.8" fill="#18181b" />
-    <ellipse cx="118" cy="322" rx="16" ry="3.8" fill="#18181b" opacity="0.14" />
-  </g>
-
-  <g class="buddy2" opacity="0.72">
-    <circle cx="776" cy="212" r="13" fill="#ffffff" stroke="#18181b" stroke-width="2" />
-    <rect x="764" y="227" width="24" height="28" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="2" />
-    <line x1="770" y1="237" x2="782" y2="237" class="ink-thin" />
-    <line x1="770" y1="244" x2="779" y2="244" class="ink-thin" />
-    <ellipse cx="776" cy="262" rx="14" ry="3.5" fill="#18181b" opacity="0.14" />
-  </g>
-
-  <g class="buddy1" opacity="0.82">
-    <circle cx="742" cy="348" r="15" fill="#ffffff" stroke="#18181b" stroke-width="2.1" />
-    <path d="M730 365 L754 365 L759 398 L725 398 Z" fill="#18181b" />
-    <circle cx="737" cy="346" r="1.9" fill="#18181b" /><circle cx="747" cy="346" r="1.9" fill="#18181b" />
-    <ellipse cx="742" cy="405" rx="18" ry="4" fill="#18181b" opacity="0.16" />
-  </g>
-
-  <g class="buddy2" opacity="0.58">
-    <rect x="132" y="362" width="76" height="44" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
-    <line x1="144" y1="378" x2="192" y2="378" class="ink-thin" />
-    <line x1="144" y1="390" x2="176" y2="390" class="ink-thin" />
-  </g>
-
-  <!-- EXPRESSIVE ANIMATED DOCUBOT AVATAR PEEKING OVER THE MODAL CARD -->
+  <!-- EXPRESSIVE STUDIO AVATAR ("DOCUBOT") PEEKING OVER CENTER HERO CARD -->
   <g class="avatar">
-    <!-- Left & Right Swaying Sparkle Leaves / Ears -->
     <g class="ear-l">
-      <path d="M438 34 C424 18 428 8 440 12 C448 15 448 26 442 34" fill="#6366f1" stroke="#18181b" stroke-width="2.2" />
+      <path d="M468 58 C450 40 455 28 469 33 C478 36 478 49 472 58" fill="#6366f1" stroke="#18181b" stroke-width="2.4" />
     </g>
     <g class="ear-r">
-      <path d="M462 34 C476 18 472 8 460 12 C452 15 452 26 458 34" fill="#10b981" stroke="#18181b" stroke-width="2.2" />
+      <path d="M492 58 C510 40 505 28 491 33 C482 36 482 49 488 58" fill="#10b981" stroke="#18181b" stroke-width="2.4" />
     </g>
-    <!-- Rounded Bot/Paper Head -->
-    <path d="M418 46 C418 33 428 26 442 26 H458 C472 26 482 33 482 46 V76 H418 Z" fill="#fef3c7" stroke="#18181b" stroke-width="2.5" stroke-linejoin="round" />
+    <!-- Head with subtle top sheen -->
+    <path d="M446 72 C446 57 458 50 472 50 H488 C502 50 514 57 514 72 V106 H446 Z" fill="#fef3c7" stroke="#18181b" stroke-width="2.6" stroke-linejoin="round" />
+    <path d="M460 57 H500" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
     <!-- Blinking Eyes -->
     <g class="eye-l">
-      <circle cx="436" cy="50" r="3.8" fill="#18181b" />
-      <circle cx="437.3" cy="48.6" r="1.2" fill="#ffffff" />
+      <circle cx="465" cy="76" r="4.2" fill="#18181b" />
+      <circle cx="466.5" cy="74.4" r="1.4" fill="#ffffff" />
     </g>
     <g class="eye-r">
-      <circle cx="464" cy="50" r="3.8" fill="#18181b" />
-      <circle cx="465.3" cy="48.6" r="1.2" fill="#ffffff" />
+      <circle cx="495" cy="76" r="4.2" fill="#18181b" />
+      <circle cx="496.5" cy="74.4" r="1.4" fill="#ffffff" />
     </g>
-    <!-- Rosy Cheeks & Smile -->
-    <ellipse cx="427" cy="56" rx="4" ry="2.2" fill="#fda4af" />
-    <ellipse cx="473" cy="56" rx="4" ry="2.2" fill="#fda4af" />
-    <path d="M445 55.5 Q450 60 455 55.5" stroke="#18181b" stroke-width="2.2" fill="none" stroke-linecap="round" />
-    <!-- Floating Sparkle beside Avatar -->
-    <g class="spark1">
-      <path d="M506 28 L508.8 35.2 L516 38 L508.8 40.8 L506 48 L503.2 40.8 L496 38 L503.2 35.2 Z" fill="#facc15" stroke="#18181b" stroke-width="1.6" />
+    <!-- Cheeks & Smile -->
+    <ellipse cx="455" cy="83" rx="4.5" ry="2.4" fill="#fda4af" />
+    <ellipse cx="505" cy="83" rx="4.5" ry="2.4" fill="#fda4af" />
+    <path d="M474 82 Q480 87 486 82" stroke="#18181b" stroke-width="2.4" fill="none" stroke-linecap="round" />
+    <!-- Sparkle Left -->
+    <g class="spark">
+      <path d="M416 48 L419 55 L426 58 L419 61 L416 68 L413 61 L406 58 L413 55 Z" fill="#facc15" stroke="#18181b" stroke-width="1.6" />
     </g>
   </g>
 
-  <!-- Center Modal Card Shadow -->
-  <rect x="266" y="78" width="380" height="378" rx="20" fill="#18181b" opacity="0.14" />
-  <!-- Center Editorial Modal Card -->
-  <rect x="260" y="72" width="380" height="378" rx="20" class="card" />
+  <!-- Pop-In Avatar Speech Chip -->
+  <g class="speech">
+    <rect x="528" y="54" width="114" height="26" rx="13" fill="#18181b" />
+    <text x="585" y="71" text-anchor="middle" class="mono" font-size="9.5" fill="#ffffff">✦ 12 fields filled!</text>
+  </g>
 
-  <!-- Peeking Paws Resting Over Top Border of Card -->
-  <rect x="424" y="65" width="16" height="12" rx="6" fill="#fde68a" stroke="#18181b" stroke-width="2.3" />
+  <!-- CENTER HERO EDITORIAL MODAL CARD -->
+  <rect x="297" y="108" width="376" height="398" rx="22" class="ink-shadow" />
+  <rect x="292" y="102" width="376" height="398" rx="22" class="ink-card" />
+
+  <!-- Peeking Paws Resting Over Top Border -->
+  <rect x="452" y="95" width="18" height="13" rx="6.5" fill="#fde68a" stroke="#18181b" stroke-width="2.4" />
   <g class="paw-r">
-    <rect x="460" y="65" width="16" height="12" rx="6" fill="#fde68a" stroke="#18181b" stroke-width="2.3" />
+    <rect x="490" y="95" width="18" height="13" rx="6.5" fill="#fde68a" stroke="#18181b" stroke-width="2.4" />
   </g>
 
-  <!-- Inner Illustration Frame -->
-  <rect x="278" y="90" width="344" height="158" rx="12" fill="#faf9f5" stroke="#18181b" stroke-width="2.1" />
+  <!-- Inner Live Form Illustration Stage -->
+  <rect x="310" y="120" width="340" height="156" rx="14" fill="#faf9f5" stroke="#18181b" stroke-width="2.2" />
 
-  <!-- Animated CV -> Form AutoFill Scene -->
-  <g class="buddy1">
-    <rect x="294" y="114" width="80" height="104" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="2" />
-    <circle cx="315" cy="134" r="10" fill="#eef2ff" stroke="#18181b" stroke-width="1.7" />
-    <line x1="331" y1="130" x2="362" y2="130" class="ink-thin" />
-    <line x1="331" y1="138" x2="354" y2="138" class="ink-thin" />
-    <line x1="305" y1="156" x2="362" y2="156" class="ink-thin" />
-    <line x1="305" y1="166" x2="356" y2="166" class="ink-thin" />
-    <line x1="305" y1="176" x2="346" y2="176" class="ink-thin" />
-    <rect x="305" y="190" width="52" height="14" rx="7" fill="#6366f1" stroke="#18181b" stroke-width="1.4" />
-    <text x="331" y="200" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="800">CV + LINKS</text>
+  <!-- Mini Form Inside Stage -->
+  <rect x="326" y="132" width="308" height="122" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+  <text x="338" y="147" class="mono" font-size="8.5" fill="#71717a">JOB APPLICATION · EN / FR / AR</text>
+
+  <!-- Row 1: Full Name -->
+  <rect x="336" y="154" width="218" height="22" rx="6" fill="#f7f6f2" stroke="#18181b" stroke-width="1.4" />
+  <text x="344" y="168.5" class="mono" font-size="8.5" fill="#a1a1aa">NAME</text>
+  <g clip-path="url(#typeClip1)">
+    <text x="378" y="168.5" class="mono" font-size="10" fill="#18181b">Yasmine Benali</text>
+  </g>
+  <rect x="560" y="156" width="34" height="18" rx="9" fill="#eef2ff" stroke="#18181b" stroke-width="1.3" />
+  <text x="577" y="168" text-anchor="middle" class="mono" font-size="8.5" fill="#4f46e5">99%</text>
+
+  <!-- Row 2: Email -->
+  <rect x="336" y="184" width="218" height="22" rx="6" fill="#f7f6f2" stroke="#18181b" stroke-width="1.4" />
+  <text x="344" y="198.5" class="mono" font-size="8.5" fill="#a1a1aa">MAIL</text>
+  <g clip-path="url(#typeClip2)">
+    <text x="378" y="198.5" class="mono" font-size="10" fill="#18181b">yasmine@dev.io</text>
+  </g>
+  <rect x="560" y="186" width="34" height="18" rx="9" fill="#dcfce7" stroke="#18181b" stroke-width="1.3" />
+  <text x="577" y="198" text-anchor="middle" class="mono" font-size="8.5" fill="#065f46">100%</text>
+
+  <!-- Row 3: LinkedIn Link -->
+  <rect x="336" y="214" width="218" height="22" rx="6" fill="#f7f6f2" stroke="#18181b" stroke-width="1.4" />
+  <text x="344" y="228.5" class="mono" font-size="8.5" fill="#a1a1aa">LINK</text>
+  <g clip-path="url(#typeClip3)">
+    <text x="378" y="228.5" class="mono" font-size="10" fill="#4f46e5">linkedin.com/in/yb</text>
+  </g>
+  <rect x="560" y="216" width="34" height="18" rx="9" fill="#fef3c7" stroke="#18181b" stroke-width="1.3" />
+  <text x="577" y="228" text-anchor="middle" class="mono" font-size="8.5" fill="#92400e">98%</text>
+
+  <!-- Floating Mini Shadow Bubble in Bottom-Right of Form -->
+  <g class="pop-badge">
+    <rect x="602" y="208" width="26" height="26" rx="8" fill="url(#accentGrad)" stroke="#18181b" stroke-width="1.8" />
+    <text x="615" y="225" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">✦</text>
+    <circle cx="627" cy="209" r="7" fill="#10b981" stroke="#18181b" stroke-width="1.4" />
+    <text x="627" y="212" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="7.5" font-weight="900">✓</text>
   </g>
 
-  <!-- Animated Energy Transfer Beam -->
-  <path d="M380 162 Q404 140 426 162" class="beam" />
-  <path d="M420 156 L428 162 L420 167" stroke="#6366f1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-
-  <!-- Mini Web Form Filling Live -->
-  <rect x="434" y="106" width="170" height="126" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="2" />
-  <line x1="434" y1="124" x2="604" y2="124" class="ink-thin" />
-  <circle cx="446" cy="115" r="3" fill="#18181b" />
-  <circle cx="456" cy="115" r="3" fill="#a1a1aa" />
-  <circle cx="466" cy="115" r="3" fill="#d4d4d8" />
-
-  <rect x="444" y="133" width="150" height="18" rx="5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.4" />
-  <rect x="449" y="138" height="8" rx="4" fill="#6366f1" class="row1" />
-
-  <rect x="444" y="157" width="150" height="18" rx="5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.4" />
-  <rect x="449" y="162" height="8" rx="4" fill="#18181b" class="row2" />
-
-  <rect x="444" y="181" width="150" height="18" rx="5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.4" />
-  <rect x="449" y="186" height="8" rx="4" fill="#10b981" class="row3" />
-
-  <!-- Pop-in Extracted Link Pills & Checkmark -->
-  <g class="link-pill">
-    <rect x="444" y="205" width="46" height="16" rx="8" fill="#eef2ff" stroke="#18181b" stroke-width="1.3" />
-    <text x="467" y="216" text-anchor="middle" fill="#4f46e5" font-family="monospace" font-size="8" font-weight="800">in/url</text>
-    <rect x="496" y="205" width="46" height="16" rx="8" fill="#dcfce7" stroke="#18181b" stroke-width="1.3" />
-    <text x="519" y="216" text-anchor="middle" fill="#065f46" font-family="monospace" font-size="8" font-weight="800">gh/dev</text>
-  </g>
-  <g class="check">
-    <circle cx="584" cy="212" r="12" fill="#10b981" stroke="#18181b" stroke-width="2" />
-    <path d="M579 212 L582.5 215.5 L589.5 208.5" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-  </g>
-
-  <!-- 4 Overlapping Circular Step Badges on Divider -->
+  <!-- 4 Overlapping Circular Step Badges on the Divider -->
   <g class="b1">
-    <circle cx="396" cy="248" r="19" fill="#ffffff" stroke="#18181b" stroke-width="2.3" />
-    <text x="396" y="253" text-anchor="middle" class="mono">CV</text>
-    <circle cx="410" cy="234" r="7.5" fill="#18181b" />
-    <text x="410" y="237" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8.5" font-weight="800">1</text>
+    <circle cx="424" cy="276" r="20" fill="#ffffff" stroke="#18181b" stroke-width="2.4" />
+    <text x="424" y="281" text-anchor="middle" class="mono" font-size="11" fill="#18181b">CV</text>
+    <circle cx="439" cy="261" r="8" fill="#18181b" />
+    <text x="439" y="264.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8.5" font-weight="900">1</text>
   </g>
   <g class="b2">
-    <circle cx="432" cy="248" r="19" fill="#eef2ff" stroke="#18181b" stroke-width="2.3" />
-    <text x="432" y="253" text-anchor="middle" class="mono">AI</text>
-    <circle cx="446" cy="234" r="7.5" fill="#6366f1" />
-    <text x="446" y="237" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8.5" font-weight="800">2</text>
+    <circle cx="461" cy="276" r="20" fill="#eef2ff" stroke="#18181b" stroke-width="2.4" />
+    <text x="461" y="281" text-anchor="middle" class="mono" font-size="11" fill="#4f46e5">AI</text>
+    <circle cx="476" cy="261" r="8" fill="#6366f1" />
+    <text x="476" y="264.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8.5" font-weight="900">2</text>
   </g>
   <g class="b3">
-    <circle cx="468" cy="248" r="19" fill="#dcfce7" stroke="#18181b" stroke-width="2.3" />
-    <text x="468" y="253" text-anchor="middle" class="mono">RTL</text>
-    <circle cx="482" cy="234" r="7.5" fill="#10b981" />
-    <text x="482" y="237" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8.5" font-weight="800">3</text>
+    <circle cx="498" cy="276" r="20" fill="#dcfce7" stroke="#18181b" stroke-width="2.4" />
+    <text x="498" y="281" text-anchor="middle" class="mono" font-size="11" fill="#065f46">RTL</text>
+    <circle cx="513" cy="261" r="8" fill="#10b981" />
+    <text x="513" y="264.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8.5" font-weight="900">3</text>
   </g>
   <g class="b4">
-    <circle cx="504" cy="248" r="19" fill="#fef3c7" stroke="#18181b" stroke-width="2.3" />
-    <text x="504" y="253" text-anchor="middle" class="mono">MV3</text>
-    <circle cx="518" cy="234" r="7.5" fill="#18181b" />
-    <text x="518" y="237" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8.5" font-weight="800">4</text>
+    <circle cx="535" cy="276" r="20" fill="#fef3c7" stroke="#18181b" stroke-width="2.4" />
+    <text x="535" y="281" text-anchor="middle" class="mono" font-size="11" fill="#92400e">MV3</text>
+    <circle cx="550" cy="261" r="8" fill="#18181b" />
+    <text x="550" y="264.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8.5" font-weight="900">4</text>
   </g>
 
-  <!-- Editorial Heading & Copy -->
-  <text x="450" y="290" text-anchor="middle" class="muted" font-size="10.5" font-weight="800" letter-spacing="1.6">AUTOFILL AI · CHROME EXTENSION</text>
-  <text x="450" y="318" text-anchor="middle" class="title" font-size="22">AUTOFILL THEM ALL</text>
-  <text x="450" y="341" text-anchor="middle" class="muted" font-size="12">Upload your CV once, paste any AI key, and fill web forms</text>
-  <text x="450" y="358" text-anchor="middle" class="muted" font-size="12">in EN, FR &amp; AR — local-first, undoable, and zero-trust safe.</text>
+  <!-- Editorial Display Typography -->
+  <text x="480" y="320" text-anchor="middle" class="mono" font-size="10" fill="#6366f1" letter-spacing="1.8">AUTOFILL AI · PRIVACY-FIRST CHROME EXTENSION</text>
+  <text x="480" y="352" text-anchor="middle" class="sans-bold" font-size="26" letter-spacing="1">AUTOFILL THEM ALL.</text>
+  <rect x="410" y="359" width="140" height="4" rx="2" fill="url(#accentGrad)" opacity="0.85" />
 
-  <!-- Signature Pill Buttons -->
-  <rect x="357" y="388" width="80" height="34" rx="17" fill="#18181b" />
-  <rect x="354" y="385" width="80" height="34" rx="17" fill="#ffffff" stroke="#18181b" stroke-width="2.3" />
-  <text x="394" y="406" text-anchor="middle" class="title" font-size="11.5">DOCS</text>
+  <text x="480" y="384" text-anchor="middle" class="sans-med" font-size="12">Import your CV with embedded links, connect any AI key,</text>
+  <text x="480" y="402" text-anchor="middle" class="sans-med" font-size="12">and autofill forms in EN, FR &amp; AR with 1-click Undo.</text>
 
-  <rect x="449" y="388" width="110" height="34" rx="17" fill="#6366f1" />
-  <rect x="446" y="385" width="110" height="34" rx="17" fill="#18181b" stroke="#18181b" stroke-width="2.3" />
-  <text x="501" y="406" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="900" letter-spacing="1">GET STARTED</text>
+  <!-- High-Craft Pill CTA Buttons with Subtle Shimmer -->
+  <rect x="369" y="431" width="96" height="38" rx="19" fill="#18181b" />
+  <rect x="366" y="428" width="96" height="38" rx="19" fill="#ffffff" stroke="#18181b" stroke-width="2.4" />
+  <text x="414" y="451" text-anchor="middle" class="sans-bold" font-size="11.5" letter-spacing="0.8">READ DOCS</text>
+
+  <g>
+    <rect x="477" y="431" width="124" height="38" rx="19" fill="#6366f1" />
+    <rect x="474" y="428" width="124" height="38" rx="19" fill="#18181b" stroke="#18181b" stroke-width="2.4" />
+    <clipPath id="btnClip"><rect x="474" y="428" width="124" height="38" rx="19" /></clipPath>
+    <rect x="474" y="428" width="44" height="38" fill="url(#shimmerGrad)" clip-path="url(#btnClip)" class="shimmer" opacity="0.35" />
+    <text x="536" y="451" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="900" letter-spacing="0.9">INSTALL MV3 →</text>
+  </g>
 </svg>
